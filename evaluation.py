@@ -1,6 +1,7 @@
 from util import *
 
 # Add your import statements here
+import math
 
 
 class Evaluation():
@@ -27,27 +28,26 @@ class Evaluation():
 		float
 			The precision value as a number between 0 and 1
 		"""
-		
-		#Fill in code here
+
 		# Compute the total number of documents retrieved
-    	num_docs = len(query_doc_IDs_ordered)
+		num_docs = len(query_doc_IDs_ordered)
 
-    	# Check if the value of k is valid
-    	if k > num_docs:
-        	print("Insufficient documents retrieved for given k")
-        	return -1
+		# Check if the value of k is valid
+		if k > num_docs:
+			print("Insufficient documents retrieved for given k")
+			return -1
 
-    	# Initialize a variable to count the number of relevant documents
-    	num_relevant_docs = 0
+		# Initialize a variable to count the number of relevant documents
+		num_relevant_docs = 0
 
-    	# Iterate over the top k ranked documents
-    	for doc_id in query_doc_IDs_ordered[:k]:
-        	# Check if the document ID is among the relevant documents
-        	if int(doc_id) in true_doc_IDs:
-            	num_relevant_docs += 1
+		# Iterate over the top k ranked documents
+		for doc_id in query_doc_IDs_ordered[:k]:
+			# Check if the document ID is among the relevant documents
+			if int(doc_id) in true_doc_IDs:
+				num_relevant_docs += 1
 
-    	# Compute and return the precision value
-    	precision = num_relevant_docs / k
+		# Compute and return the precision value
+		precision = num_relevant_docs / k
 
 		return precision
 
@@ -315,7 +315,7 @@ class Evaluation():
 		meanFscore = total_fscore / num_queries
 
 		return meanFscore
-	
+
 
 	def queryNDCG(self, query_doc_IDs_ordered, query_id, true_doc_IDs, k):
 		"""
@@ -450,27 +450,35 @@ class Evaluation():
 			The average precision value as a number between 0 and 1
 		"""
 
-		num_true_docs = len(true_doc_IDs)
-		num_docs_retrieved = len(query_doc_IDs_ordered)
-		# Check if enough documents are retrieved for the given k
-		if k > num_docs_retrieved:
-			print("Insufficient documents retrieved for given k")
+		# Return -1 if no relevant documents exist
+		if len(true_doc_IDs) == 0:
 			return -1
-		relevances = [1 if int(doc_ID) in true_doc_IDs else 0 for doc_ID in query_doc_IDs_ordered]
-		# Calculate precision@i for each document up to k
-		precisions = [self.query_precision(query_doc_IDs_ordered, query_id, true_doc_IDs, i) for i in range(1, k + 1)]
-		# Calculate precision at k multiplied by relevance for each document
-		precision_at_k = [precisions[i] * relevances[i] for i in range(k)]
-		# Calculate average precision
-		if num_true_docs != 0:
-			if sum(relevances[:k]) != 0:
-				AveP = sum(precision_at_k) / len(true_doc_IDs)
-			else:
-				AveP = 0
-			return AveP
-		else:
-			print("No true documents are present.")
-			return -1
+
+		# Accumulate precision at each rank where a relevant doc is found
+		hits = 0
+		total_precision = 0.0
+
+		for rank in range(1, k + 1):
+
+			if rank > len(query_doc_IDs_ordered):
+				break
+
+			doc_id = int(query_doc_IDs_ordered[rank - 1])
+
+			# Only consider rank positions where document is relevant
+			if doc_id in true_doc_IDs:
+				hits += 1
+				# Call queryPrecision at current rank
+				total_precision += self.queryPrecision(query_doc_IDs_ordered, query_id, true_doc_IDs, rank)
+
+		# No relevant documents found in top k
+		if hits == 0:
+			return 0
+
+		# Average precision over total number of relevant documents
+		avgPrecision = total_precision / len(true_doc_IDs)
+
+		return avgPrecision
 
 
 	def meanAveragePrecision(self, doc_IDs_ordered, query_ids, q_rels, k):
@@ -497,31 +505,39 @@ class Evaluation():
 		float
 			The MAP value as a number between 0 and 1
 		"""
+
+		meanAveragePrecision = -1
+
+		# Variable to accumulate average precision scores across all queries
+		total_ap = 0.0
+
+		# Total number of queries
 		num_queries = len(query_ids)
-		map = []
-		# Check if the number of queries and documents match
-		if len(doc_IDs_ordered) != num_queries:
-			print("Number of queries and documents do not match")
-			return -1
-		# Iterate over all queries
+
+		# Iterate over each query using index
 		for i in range(num_queries):
-			query_docs = doc_IDs_ordered[i]
-			query_id = query_ids[i]
-			# Retrieve relevant documents for the query
-			relevant_docs = [int(entry["id"]) for entry in q_rels if int(entry["query_num"]) == query_id]
-			# Compute average precision for the query
-			ap = self.queryAveragePrecision(query_docs, query_id, relevant_docs, k)
-			map.append(ap)
-		# Compute and return the mean average precision value
-		if map:
-			return sum(map) / num_queries
-		else:
-			print("Empty list")
-			return -1
+
+			# Extract ground truth relevant doc IDs for this query from qrels
+			true_doc_IDs = [int(entry["id"]) for entry in q_rels
+							if int(entry["query_num"]) == int(query_ids[i])]
+
+			# Compute average precision at k for the current query
+			ap = self.queryAveragePrecision(doc_IDs_ordered[i], query_ids[i], true_doc_IDs, k)
+
+			# Skip this query if average precision computation was invalid
+			if ap == -1:
+				continue
+
+			# Add current query average precision to the running total
+			total_ap += ap
+
+		# Average the total AP over all queries
+		meanAveragePrecision = total_ap / num_queries
+
+		return meanAveragePrecision
 
 
-
-def queryReciprocalRank(self, query_doc_IDs_ordered, query_id, true_doc_IDs, k):
+	def queryReciprocalRank(self, query_doc_IDs_ordered, query_id, true_doc_IDs, k):
 		"""
 		Computation of reciprocal rank for a single query
 
@@ -542,7 +558,6 @@ def queryReciprocalRank(self, query_doc_IDs_ordered, query_id, true_doc_IDs, k):
 			Reciprocal rank value
 		"""
 
-
 		# Iterate through top k documents to find first relevant one
 		for rank in range(1, k + 1):
 
@@ -559,7 +574,7 @@ def queryReciprocalRank(self, query_doc_IDs_ordered, query_id, true_doc_IDs, k):
 		return 0
 
 
-def meanReciprocalRank(self, doc_IDs_ordered, query_ids, qrels, k):
+	def meanReciprocalRank(self, doc_IDs_ordered, query_ids, qrels, k):
 		"""
 		Computation of Mean Reciprocal Rank (MRR)
 		averaged over all queries
@@ -580,6 +595,8 @@ def meanReciprocalRank(self, doc_IDs_ordered, query_ids, qrels, k):
 		float
 			MRR value
 		"""
+
+		meanReciprocalRank = -1
 
 		# Variable to accumulate reciprocal rank scores across all queries
 		total_rr = 0.0
@@ -608,4 +625,3 @@ def meanReciprocalRank(self, doc_IDs_ordered, query_ids, qrels, k):
 		meanReciprocalRank = total_rr / num_queries
 
 		return meanReciprocalRank
-
