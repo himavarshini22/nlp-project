@@ -9,7 +9,7 @@ punkt_stopwords = set(stopwords.words('english'))
 
 class StopwordRemoval():
 
-	def punkt(self, text):
+	def fromList(self, text):
 		"""
 		Sentence Segmentation using the Punkt Tokenizer
 
