@@ -481,9 +481,9 @@ class Evaluation():
 		return avgPrecision
 
 
-	def meanAveragePrecision(self, doc_IDs_ordered, query_ids, q_rels, k):
+	def averagePrecision(self, doc_IDs_ordered, query_ids, q_rels, k):
 		"""
-		Computation of MAP of the Information Retrieval System
+		Computation of AP of the Information Retrieval System
 		at given value of k, averaged over all the queries
 
 		Parameters
@@ -503,10 +503,10 @@ class Evaluation():
 		Returns
 		-------
 		float
-			The MAP value as a number between 0 and 1
+			The AP value as a number between 0 and 1
 		"""
 
-		meanAveragePrecision = -1
+		averagePrecision = -1
 
 		# Variable to accumulate average precision scores across all queries
 		total_ap = 0.0
@@ -532,12 +532,38 @@ class Evaluation():
 			total_ap += ap
 
 		# Average the total AP over all queries
-		meanAveragePrecision = total_ap / num_queries
+		averagePrecision = total_ap / num_queries
 
+		return averagePrecision
+
+
+	def meanAveragePrecision(self, doc_IDs_ordered, query_ids, qrels):
+		"""
+		Computation of global MAP of the Information Retrieval System
+		averaged over all the queries, using full retrieved list length
+		"""
+		meanAveragePrecision = -1
+		total_ap = 0.0
+		num_queries = len(query_ids)
+
+		for i in range(num_queries):
+			true_doc_IDs = [int(entry["id"]) for entry in qrels
+							if int(entry["query_num"]) == int(query_ids[i])]
+			
+			# Pass full length of ranked list to averagePrecision
+			k = len(doc_IDs_ordered[i])
+			ap = self.queryAveragePrecision(doc_IDs_ordered[i], query_ids[i], true_doc_IDs, k)
+			
+			if ap == -1:
+				continue
+				
+			total_ap += ap
+
+		meanAveragePrecision = total_ap / num_queries
 		return meanAveragePrecision
 
 
-	def queryReciprocalRank(self, query_doc_IDs_ordered, query_id, true_doc_IDs, k):
+	def queryReciprocalRank(self, query_doc_IDs_ordered, query_id, true_doc_IDs):
 		"""
 		Computation of reciprocal rank for a single query
 
@@ -549,8 +575,6 @@ class Evaluation():
 			Query ID
 		arg3 : list
 			List of relevant document IDs
-		arg4 : int
-			The k value
 
 		Returns
 		-------
@@ -558,11 +582,8 @@ class Evaluation():
 			Reciprocal rank value
 		"""
 
-		# Iterate through top k documents to find first relevant one
-		for rank in range(1, k + 1):
-
-			if rank > len(query_doc_IDs_ordered):
-				break
+		# Iterate through all retrieved documents to find first relevant one
+		for rank in range(1, len(query_doc_IDs_ordered) + 1):
 
 			# Check if document at current rank is relevant
 			if int(query_doc_IDs_ordered[rank - 1]) in true_doc_IDs:
@@ -570,11 +591,11 @@ class Evaluation():
 				reciprocalRank = 1 / rank
 				return reciprocalRank
 
-		# No relevant document found in top k
+		# No relevant document found
 		return 0
 
 
-	def meanReciprocalRank(self, doc_IDs_ordered, query_ids, qrels, k):
+	def meanReciprocalRank(self, doc_IDs_ordered, query_ids, qrels):
 		"""
 		Computation of Mean Reciprocal Rank (MRR)
 		averaged over all queries
@@ -587,8 +608,6 @@ class Evaluation():
 			Query IDs
 		arg3 : list
 			Relevance judgments
-		arg4 : int
-			The k value
 
 		Returns
 		-------
@@ -611,8 +630,8 @@ class Evaluation():
 			true_doc_IDs = [int(entry["id"]) for entry in qrels
 							if int(entry["query_num"]) == int(query_ids[i])]
 
-			# Compute reciprocal rank at k for the current query
-			rr = self.queryReciprocalRank(doc_IDs_ordered[i], query_ids[i], true_doc_IDs, k)
+			# Compute reciprocal rank for the current query
+			rr = self.queryReciprocalRank(doc_IDs_ordered[i], query_ids[i], true_doc_IDs)
 
 			# Skip this query if reciprocal rank computation was invalid
 			if rr == -1:

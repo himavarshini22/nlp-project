@@ -7,24 +7,12 @@ from preprocessing.spelling_correction import SpellingCorrection
 from preprocessing.query_expansion import QueryExpansion
 from retrievers.retrieval_factory import get_retriever
 
-from sys import version_info
 import argparse
 import json
 import matplotlib.pyplot as plt
 import os
 import yaml
-
-# Input compatibility for Python 2 and Python 3
-if version_info.major == 3:
-    pass
-elif version_info.major == 2:
-    try:
-        input = raw_input
-    except NameError:
-        pass
-else:
-    print("Unknown python version - input function not safe")
-
+import csv
 
 class SearchEngine:
 
@@ -35,7 +23,7 @@ class SearchEngine:
         with open(self.args.config, 'r') as f:
             self.config = yaml.safe_load(f)
 
-        # ✅ Create output folder if not exists
+        # Create output folder if not exists
         if not os.path.exists(self.args.out_folder):
             os.makedirs(self.args.out_folder)
 
@@ -67,7 +55,7 @@ class SearchEngine:
     def removeStopwords(self, text):
         return self.stopwordRemover.fromList(text)
 
-    def preprocessQueries(self, queries):
+    def preprocessQueries(self, queries, processedDocs=None):
         # Optional Spelling Correction
         
 
@@ -107,7 +95,17 @@ class SearchEngine:
         json.dump(stopwordRemovedQueries, open(os.path.join(self.args.out_folder, "stopword_removed_queries.txt"), 'w'))
 
         # Optional Query Expansion
-        if self.config.get("preprocessing", {}).get("query_expansion", False):
+        qe_config = self.config.get("preprocessing", {}).get("query_expansion", {})
+        qe_enabled = qe_config.get("enabled", False) if isinstance(qe_config, dict) else qe_config
+        
+        if qe_enabled:
+            # Recreate QueryExpander if not already matched with method
+            qe_method = qe_config.get("method", "fasttext") if isinstance(qe_config, dict) else "fasttext"
+            self.queryExpander.method = qe_method
+            
+            if qe_method == "bipartite" and processedDocs is not None:
+                self.queryExpander.build_bipartite(processedDocs)
+                
             expandedQueries = []
             for query in stopwordRemovedQueries:
                 expandedQueries.append(self.queryExpander.expand(query))
@@ -155,26 +153,29 @@ class SearchEngine:
 
     def evaluateDataset(self):
 
-        queries_json = json.load(open(os.path.join(args.dataset, "cran_queries.json"), 'r'))[:]
-        query_ids = [item["query number"] for item in queries_json]
-        queries = [item["query"] for item in queries_json]
-
-        processedQueries = self.preprocessQueries(queries)
-
-        docs_json = json.load(open(os.path.join(args.dataset, "cran_docs.json"), 'r'))[:]
+        docs_json = json.load(open(os.path.join(self.args.dataset, "cran_docs.json"), 'r'))[:]
         doc_ids = [item["id"] for item in docs_json]
         docs = [item["body"] for item in docs_json]
 
         processedDocs = self.preprocessDocs(docs)
+
+        queries_json = json.load(open(os.path.join(self.args.dataset, "cran_queries.json"), 'r'))[:]
+        query_ids = [item["query number"] for item in queries_json]
+        queries = [item["query"] for item in queries_json]
+
+        processedQueries = self.preprocessQueries(queries, processedDocs=processedDocs)
 
         self.informationRetriever.build_index(processedDocs, doc_ids)
         doc_IDs_ordered = self.informationRetriever.rank(processedQueries)
 
         qrels = json.load(open(os.path.join(args.dataset, "cran_qrels.json"), 'r'))[:]
 
-        precisions, recalls, fscores, MAPs, nDCGs, MRRs = [], [], [], [], [], []
+        local_metrics = []
+        precisions, recalls, fscores, APs, nDCGs = [], [], [], [], []
 
-        for k in range(1, 11):
+        max_k = self.config.get("retrieval", {}).get("k", 30)
+
+        for k in range(1, max_k + 1):
 
             precision = self.evaluator.meanPrecision(doc_IDs_ordered, query_ids, qrels, k)
             recall = self.evaluator.meanRecall(doc_IDs_ordered, query_ids, qrels, k)
@@ -186,28 +187,55 @@ class SearchEngine:
 
             print(f"Precision, Recall, F-score @ {k}: {precision}, {recall}, {fscore}")
 
-            MAP = self.evaluator.meanAveragePrecision(doc_IDs_ordered, query_ids, qrels, k)
+            AP = self.evaluator.averagePrecision(doc_IDs_ordered, query_ids, qrels, k)
             nDCG = self.evaluator.meanNDCG(doc_IDs_ordered, query_ids, qrels, k)
-            MRR = self.evaluator.meanReciprocalRank(doc_IDs_ordered, query_ids, qrels, k)
 
-            MAPs.append(MAP)
+            APs.append(AP)
             nDCGs.append(nDCG)
-            MRRs.append(MRR)
 
-            print(f"MAP, nDCG, MRR @ {k}: {MAP}, {nDCG}, {MRR}")
+            print(f"AP, nDCG @ {k}: {AP}, {nDCG}")
+
+            local_metrics.append({
+                "k": k,
+                "Precision": precision,
+                "Recall": recall,
+                "F-score": fscore,
+                "AP": AP,
+                "nDCG": nDCG
+            })
+
+        global_MAP = self.evaluator.meanAveragePrecision(doc_IDs_ordered, query_ids, qrels)
+        global_MRR = self.evaluator.meanReciprocalRank(doc_IDs_ordered, query_ids, qrels)
+        print(f"Global MAP: {global_MAP}")
+        print(f"Global MRR: {global_MRR}")
+
+        active_model = self.config.get("retrieval", {}).get("active_model", "vsm")
 
         # Plot
-        plt.plot(range(1, 11), precisions, label="Precision")
-        plt.plot(range(1, 11), recalls, label="Recall")
-        plt.plot(range(1, 11), fscores, label="F-Score")
-        plt.plot(range(1, 11), MAPs, label="MAP")
-        plt.plot(range(1, 11), nDCGs, label="nDCG")
-        plt.plot(range(1, 11), MRRs, label="MRR")
+        k_range = range(1, max_k + 1)
+        plt.plot(k_range, precisions, label="Precision")
+        plt.plot(k_range, recalls, label="Recall")
+        plt.plot(k_range, fscores, label="F-Score")
+        plt.plot(k_range, APs, label="AP")
+        plt.plot(k_range, nDCGs, label="nDCG")
 
         plt.legend()
         plt.title("Evaluation Metrics - Cranfield Dataset")
         plt.xlabel("k")
-        plt.savefig(os.path.join(args.out_folder, "eval_plot.png"))
+        plt.savefig(os.path.join(self.args.out_folder, f"{active_model}_eval_plot.png"))
+        plt.clf()
+
+        # Save metrics to JSON
+        json_path = os.path.join(self.args.out_folder, f"{active_model}.json")
+        output_data = {
+            "global": {
+                "MAP": global_MAP,
+                "MRR": global_MRR
+            },
+            "local": local_metrics
+        }
+        with open(json_path, mode='w') as file:
+            json.dump(output_data, file, indent=4)
 
     def handleCustomQuery(self):
 

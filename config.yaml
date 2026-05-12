@@ -4,33 +4,35 @@ preprocessing:
   spelling_correction: true
   stopword_removal: true
   inflection_reduction: true
-  query_expansion: true
+  query_expansion:
+    enabled: false
+    method: fasttext
 
 retrieval:
   active_model: lsa
+  k: 30
   
   vsm: {}
   
   lsa:
     components: 100
-    top_k: 10
     weights_file: models/lsa_weights.pkl
     
   esa:
-    top_k: 10
     weights_file: models/esa_weights.pkl
     
   gat:
-    epochs: 50
-    top_k: 10
+    epochs: 100
+    lr: 0.001
+    hidden_dim: 64
     weights_file: models/gat_weights.pt
     
   autoencoder:
+    epochs: 10
     hidden_dim: 64
-    top_k: 10
+    lr: 0.01
     weights_file: models/autoencoder_weights.pt
     
   kmeans:
     n_clusters: 10
-    top_k: 10
     weights_file: models/kmeans_weights.pkl
