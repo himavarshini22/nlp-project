@@ -46,7 +46,7 @@ class LSARetriever(BaseRetriever):
         self.docIDs = docIDs
         num_docs = len(docIDs)
 
-        # ── Step 1: Build inverted index (token → {docID: count}) ──────
+        # Build inverted index (token → {docID: count}) ──────
         index = {}
         for i, doc in enumerate(docs):
             curr_docID = docIDs[i]
@@ -63,7 +63,7 @@ class LSARetriever(BaseRetriever):
                     else:
                         index[t][curr_docID] += 1
 
-        # ── Step 2: Build TF-IDF term-document matrix ──────────────────
+        # Build TF-IDF term-document matrix ──────────────────
         # Shape: (num_terms x num_docs)
         terms = list(index.keys())
         num_terms = len(terms)
@@ -80,7 +80,7 @@ class LSARetriever(BaseRetriever):
                 tf = posting.get(d_id, 0)             # term frequency in doc
                 D[i][j] = tf * idf                    # TF-IDF weight
 
-        # ── Step 3: Truncated SVD — the core LSA step ──────────────────
+        # Truncated SVD — the core LSA step ──────────────────
         # Transpose: TruncatedSVD expects shape (samples x features)
         # i.e., (num_docs x num_terms)
         D_T = D.T
@@ -182,14 +182,14 @@ class LSARetriever(BaseRetriever):
 
         for query in queries:
 
-            # ── Step 1: Flatten query tokens ────────────────────────────
+            # Flatten query tokens ────────────────────────────
             q_tokens = []
             for sentence in query:
                 q_tokens.extend(sentence)
 
             q_count = Counter(q_tokens)
 
-            # ── Step 2: Build TF-IDF query vector ───────────────────────
+            # Build TF-IDF query vector ───────────────────────
             Q_vector = np.zeros(num_terms)
 
             for term, tf in q_count.items():
@@ -199,7 +199,7 @@ class LSARetriever(BaseRetriever):
                     idf = np.log(num_docs / df)
                     Q_vector[i] = tf * idf
 
-            # ── Step 3: Project query into LSA topic space ───────────────
+            # Project query into LSA topic space ───────────────
             # svd.transform expects shape (1, num_terms)
             Q_lsa = self.svd.transform(Q_vector.reshape(1, -1))   # (1, k)
             Q_lsa = self.normalizer.transform(Q_lsa)               # normalize
@@ -207,7 +207,7 @@ class LSARetriever(BaseRetriever):
             # ── Step 4: Cosine similarity = dot product (both normalized)
             scores = np.dot(self.doc_vectors, Q_lsa.T).flatten()   # (num_docs,)
 
-            # ── Step 5: Sort by score descending ────────────────────────
+            # Sort by score descending ────────────────────────
             scored_docs = list(zip(docIDs, scores))
             scored_docs.sort(key=lambda x: x[1], reverse=True)
 
