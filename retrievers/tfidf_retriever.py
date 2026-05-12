@@ -4,13 +4,15 @@
 
 import numpy as np
 from collections import Counter
-
+import time
+import pandas as pd
 from retrievers.base_retriever import BaseRetriever
 
 class TFIDFRetriever(BaseRetriever):
 
 	def __init__(self):
 		self.index = None
+		self.time =[]
 
 	def train(self, docs, docIDs):
 		pass
@@ -92,21 +94,23 @@ class TFIDFRetriever(BaseRetriever):
 		# Build TF-IDF document matrix
 		D = np.zeros((num_terms, num_docs))
 
+		idf = {}
+
 		for term, posting in index.items():
 
 			i = term_to_idx[term]
 			df = len(posting)
-			idf = np.log(num_docs / df)
+			idf[term] = np.log(num_docs / df)
 
 			for j, d_id in enumerate(docIDs):
 
 				tf = posting.get(d_id, 0)
-				D[i][j] = tf * idf
+				D[i][j] = tf * idf[term]
 
 		doc_IDs_ordered = []
 
 		for query in queries:
-
+			start_time = time.time()
 			q_tokens = []
 			for sent in query:
 				q_tokens.extend(sent)
@@ -121,10 +125,9 @@ class TFIDFRetriever(BaseRetriever):
 
 					i = term_to_idx[term]
 
-					df = len(index[term])
-					idf = np.log(num_docs / df)
+					idf_val = idf[term]
 
-					Q_vector[i] = tf * idf
+					Q_vector[i] = tf * idf_val
 
 			scores = []
 
@@ -135,10 +138,9 @@ class TFIDFRetriever(BaseRetriever):
 				d_vec = D[:, j]
 
 				denom = q_norm * np.linalg.norm(d_vec)
-
-				if denom == 0:
-					cos_sim = 0
-				else:
+				
+				cos_sim = 0
+				if denom != 0:
 					cos_sim = np.dot(d_vec, Q_vector) / denom
 
 				scores.append((docIDs[j], cos_sim))
@@ -148,6 +150,18 @@ class TFIDFRetriever(BaseRetriever):
 			ordered_docs = [doc_id for doc_id, _ in scores]
 
 			doc_IDs_ordered.append(ordered_docs)
+			end_time = time.time()
+			self.time.append(end_time - start_time)
+
+		times_df = pd.DataFrame({
+        "Query_ID": list(range(1, len(self.time)+1)),
+        "Retrieval_Time_Seconds": self.time
+        })
+
+		times_df.to_csv(
+			"results/vsm_query_times.csv",
+			index = False
+		)
 
 		return doc_IDs_ordered
 

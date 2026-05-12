@@ -69,11 +69,7 @@ class SearchEngine:
 
     def preprocessQueries(self, queries):
         # Optional Spelling Correction
-        if self.config.get("preprocessing", {}).get("spelling_correction", False):
-            correctedQueries = []
-            for query in queries:
-                correctedQueries.append(self.spellChecker.correct(query))
-            queries = correctedQueries
+        
 
         segmentedQueries = []
         for query in queries:
@@ -88,6 +84,13 @@ class SearchEngine:
             tokenizedQueries.append(tokenizedQuery)
 
         json.dump(tokenizedQueries, open(os.path.join(self.args.out_folder, "tokenized_queries.txt"), 'w'))
+
+        if self.config.get("preprocessing", {}).get("spelling_correction", True):
+            correctedQueries = []
+            for query in tokenizedQueries:
+                correctedQueries.append(self.spellChecker.correct(query))
+            tokenizedQueries = correctedQueries
+        json.dump(correctedQueries, open(os.path.join(self.args.out_folder, "spell_corrected_queries.txt"), 'w'))
 
         reducedQueries = []
         for query in tokenizedQueries:
@@ -114,11 +117,11 @@ class SearchEngine:
 
     def preprocessDocs(self, docs):
         # Optional Spelling Correction
-        if self.config.get("preprocessing", {}).get("spelling_correction", False):
-            correctedDocs = []
-            for doc in docs:
-                correctedDocs.append(self.spellChecker.correct(doc))
-            docs = correctedDocs
+        # if self.config.get("preprocessing", {}).get("spelling_correction", False):
+        #     correctedDocs = []
+        #     for doc in docs:
+        #         correctedDocs.append(self.spellChecker.correct(doc))
+        #     docs = correctedDocs
 
         segmentedDocs = []
         for doc in docs:
