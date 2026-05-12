@@ -10,6 +10,7 @@ import argparse
 import json
 import matplotlib.pyplot as plt
 import os
+import time
 
 # Input compatibility for Python 2 and Python 3
 if version_info.major == 3:
@@ -132,10 +133,12 @@ class SearchEngine:
         doc_ids = [item["id"] for item in docs_json]
         docs = [item["body"] for item in docs_json]
 
+        start = time.time()
         processedDocs = self.preprocessDocs(docs)
 
         self.informationRetriever.buildIndex(processedDocs, doc_ids)
         doc_IDs_ordered = self.informationRetriever.rank(processedQueries)
+        print(f"IR system runtime: {time.time() - start:.2f} seconds")
 
         qrels = json.load(open(os.path.join(args.dataset, "cran_qrels.json"), 'r'))[:]
 
