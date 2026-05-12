@@ -1,0 +1,36 @@
+preprocessing:
+  segmentation: true
+  tokenization: true
+  spelling_correction: true
+  stopword_removal: true
+  inflection_reduction: true
+  query_expansion: true
+
+retrieval:
+  active_model: lsa
+  
+  vsm: {}
+  
+  lsa:
+    components: 100
+    top_k: 10
+    weights_file: models/lsa_weights.pkl
+    
+  esa:
+    top_k: 10
+    weights_file: models/esa_weights.pkl
+    
+  gat:
+    epochs: 50
+    top_k: 10
+    weights_file: models/gat_weights.pt
+    
+  autoencoder:
+    hidden_dim: 64
+    top_k: 10
+    weights_file: models/autoencoder_weights.pt
+    
+  kmeans:
+    n_clusters: 10
+    top_k: 10
+    weights_file: models/kmeans_weights.pkl

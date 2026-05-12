@@ -5,12 +5,17 @@
 import numpy as np
 from collections import Counter
 
-class InformationRetrieval():
+from retrievers.base_retriever import BaseRetriever
+
+class TFIDFRetriever(BaseRetriever):
 
 	def __init__(self):
 		self.index = None
 
-	def buildIndex(self, docs, docIDs):
+	def train(self, docs, docIDs):
+		pass
+
+	def build_index(self, docs, docIDs):
 		"""
 		Builds the document index in terms of the document
 		IDs and stores it in the 'index' class variable

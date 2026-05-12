@@ -1,15 +1,18 @@
-from sentenceSegmentation import SentenceSegmentation
-from tokenization import Tokenization
-from inflectionReduction import InflectionReduction
-from stopwordRemoval import StopwordRemoval
-from informationRetrieval import InformationRetrieval
+from preprocessing.sentenceSegmentation import SentenceSegmentation
+from preprocessing.tokenization import Tokenization
+from preprocessing.inflectionReduction import InflectionReduction
+from preprocessing.stopwordRemoval import StopwordRemoval
 from evaluation import Evaluation
+from preprocessing.spelling_correction import SpellingCorrection
+from preprocessing.query_expansion import QueryExpansion
+from retrievers.retrieval_factory import get_retriever
 
 from sys import version_info
 import argparse
 import json
 import matplotlib.pyplot as plt
 import os
+import yaml
 
 # Input compatibility for Python 2 and Python 3
 if version_info.major == 3:
@@ -28,6 +31,10 @@ class SearchEngine:
     def __init__(self, args):
         self.args = args
 
+        # Load config
+        with open(self.args.config, 'r') as f:
+            self.config = yaml.safe_load(f)
+
         # ✅ Create output folder if not exists
         if not os.path.exists(self.args.out_folder):
             os.makedirs(self.args.out_folder)
@@ -36,8 +43,10 @@ class SearchEngine:
         self.sentenceSegmenter = SentenceSegmentation()
         self.inflectionReducer = InflectionReduction()
         self.stopwordRemover = StopwordRemoval()
+        self.spellChecker = SpellingCorrection()
+        self.queryExpander = QueryExpansion()
 
-        self.informationRetriever = InformationRetrieval()
+        self.informationRetriever = get_retriever(self.config.get("retrieval", {}))
         self.evaluator = Evaluation()
 
     def segmentSentences(self, text):
@@ -59,6 +68,13 @@ class SearchEngine:
         return self.stopwordRemover.fromList(text)
 
     def preprocessQueries(self, queries):
+        # Optional Spelling Correction
+        if self.config.get("preprocessing", {}).get("spelling_correction", False):
+            correctedQueries = []
+            for query in queries:
+                correctedQueries.append(self.spellChecker.correct(query))
+            queries = correctedQueries
+
         segmentedQueries = []
         for query in queries:
             segmentedQuery = self.segmentSentences(query)
@@ -87,9 +103,23 @@ class SearchEngine:
 
         json.dump(stopwordRemovedQueries, open(os.path.join(self.args.out_folder, "stopword_removed_queries.txt"), 'w'))
 
+        # Optional Query Expansion
+        if self.config.get("preprocessing", {}).get("query_expansion", False):
+            expandedQueries = []
+            for query in stopwordRemovedQueries:
+                expandedQueries.append(self.queryExpander.expand(query))
+            stopwordRemovedQueries = expandedQueries
+
         return stopwordRemovedQueries
 
     def preprocessDocs(self, docs):
+        # Optional Spelling Correction
+        if self.config.get("preprocessing", {}).get("spelling_correction", False):
+            correctedDocs = []
+            for doc in docs:
+                correctedDocs.append(self.spellChecker.correct(doc))
+            docs = correctedDocs
+
         segmentedDocs = []
         for doc in docs:
             segmentedDoc = self.segmentSentences(doc)
@@ -134,7 +164,7 @@ class SearchEngine:
 
         processedDocs = self.preprocessDocs(docs)
 
-        self.informationRetriever.buildIndex(processedDocs, doc_ids)
+        self.informationRetriever.build_index(processedDocs, doc_ids)
         doc_IDs_ordered = self.informationRetriever.rank(processedQueries)
 
         qrels = json.load(open(os.path.join(args.dataset, "cran_qrels.json"), 'r'))[:]
@@ -189,7 +219,7 @@ class SearchEngine:
 
         processedDocs = self.preprocessDocs(docs)
 
-        self.informationRetriever.buildIndex(processedDocs, doc_ids)
+        self.informationRetriever.build_index(processedDocs, doc_ids)
         doc_IDs_ordered = self.informationRetriever.rank([processedQuery])[0]
 
         print("\nTop five document IDs : ")
@@ -206,6 +236,7 @@ if __name__ == "__main__":
     parser.add_argument('-segmenter', default="punkt")
     parser.add_argument('-tokenizer', default="ptb")
     parser.add_argument('-custom', action="store_true")
+    parser.add_argument('-config', default="config.yaml")
 
     args = parser.parse_args()
 
