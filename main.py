@@ -12,7 +12,6 @@ import json
 import matplotlib.pyplot as plt
 import os
 import yaml
-import csv
 
 class SearchEngine:
 
@@ -182,7 +181,7 @@ class SearchEngine:
             APs.append(AP)
             nDCGs.append(nDCG)
 
-            print(f"ap, ndcg: {k}: {ap}, {ndcg}")
+            print(f"ap, ndcg: {k}: {AP}, {nDCG}")
 
             local_metrics.append({
                 "k": k,
@@ -195,8 +194,8 @@ class SearchEngine:
 
         global_MAP = self.evaluator.meanAveragePrecision(doc_IDs_ordered, query_ids, qrels)
         global_MRR = self.evaluator.meanReciprocalRank(doc_IDs_ordered, query_ids, qrels)
-        print(f"global map: {global_map}")
-        print(f"global mrr: {global_mrr}")
+        print(f"global map: {global_MAP}")
+        print(f"global mrr: {global_MRR}")
 
         active_model = self.config.get("retrieval", {}).get("active_model", "vsm")
 

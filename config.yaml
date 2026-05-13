@@ -9,7 +9,7 @@ preprocessing:
   tokenization: true
 
 retrieval:
-  active_model: sentence_transformer
+  active_model: lsa
   autoencoder:
     epochs: 100
     hidden_dim: 64
