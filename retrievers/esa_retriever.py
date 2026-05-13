@@ -20,10 +20,6 @@ class ESARetriever(BaseRetriever):
 
 		num_docs = len(docIDs)
 
-		print("\n" + "=" * 55)
-		print("esaretriever: training")
-		print("=" * 55)
-
 		train_start = time.time()
 
 		index = {}
@@ -87,7 +83,6 @@ class ESARetriever(BaseRetriever):
 		os.makedirs(os.path.dirname(self.weights_file), exist_ok=True)
 		pickle.dump(weights, open(self.weights_file, "wb"))
 		print(f"weights saved to: {self.weights_file}")
-		print("=" * 55 + "\n")
 
 	def build_index(self, docs, docIDs):
 		
@@ -113,10 +108,6 @@ class ESARetriever(BaseRetriever):
 		num_queries = len(queries)
 		num_terms   = len(self.terms)
 		num_concepts = self.concept_matrix.shape[1]
-
-		print("=" * 55)
-		print("esaretriever: ranking")
-		print("=" * 55)
 
 		doc_concept_matrix = np.dot(self.concept_matrix.T, self.concept_matrix)
 
@@ -169,6 +160,5 @@ class ESARetriever(BaseRetriever):
 			  f"{rank_time:.2f} seconds")
 		print(f"[Ranking] Average time per query : "
 			  f"{rank_time / num_queries * 1000:.2f} ms")
-		print("=" * 55 + "\n")
 
 		return doc_IDs_ordered
