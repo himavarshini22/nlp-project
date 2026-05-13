@@ -6,3 +6,4 @@ nltk
 spacy
 pyyaml
 torch
+sentence_transformers
