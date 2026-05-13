@@ -2,16 +2,13 @@ import json
 from collections import Counter
 from nltk.metrics.distance import edit_distance
 
-
 class SpellingCorrection:
 
     def __init__(self, docs_path="results/tokenized_docs.txt"):
 
-        # Load the tokenized documents
         with open(docs_path, "r") as f:
             docs = json.load(f)
 
-        # Building Vocabulary and frequency
         self.vocab = set()
         self.word_freq = Counter()
 
@@ -22,7 +19,6 @@ class SpellingCorrection:
                     self.vocab.add(word)
                     self.word_freq[word] += 1
 
-        # Building bigram index
         self.bigram_index = {}
 
         for word in self.vocab:
@@ -35,7 +31,6 @@ class SpellingCorrection:
                     self.bigram_index[b_g] = set()
 
                 self.bigram_index[b_g].add(word)
-
 
     def get_bigrams(self, word):
 
@@ -65,27 +60,23 @@ class SpellingCorrection:
 
                     candidate_freq[candidate] += 1
 
-        # Sort candidates by bigram overlap
         sorted_candidates = sorted(
             candidate_freq.items(),
             key=lambda x: x[1],
             reverse=True
         )
 
-        # Return only candidate words
         return [cand for cand, _ in sorted_candidates[:10]]
 
   
 
     def correct_word(self, word):
 
-        # Word already valid
         if word in self.vocab:
             return word
 
         candidates = self.get_candidates(word)
 
-        # No candidates found
         if len(candidates) == 0:
             return word
 
@@ -98,9 +89,6 @@ class SpellingCorrection:
             dist = edit_distance(word, cand)
             freq = self.word_freq[cand]
 
-            # Prefer:
-            # 1. smaller edit distance
-            # 2. higher frequency
             if (dist < best_distance) or \
                (dist == best_distance and freq > best_freq):
 
@@ -109,8 +97,6 @@ class SpellingCorrection:
                 best_freq = freq
 
         return best_word
-
-
 
     def correct(self, query):
 

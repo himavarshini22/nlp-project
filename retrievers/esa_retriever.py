@@ -5,7 +5,6 @@ import os
 from collections import Counter
 from retrievers.base_retriever import BaseRetriever
 
-
 class ESARetriever(BaseRetriever):
 
 	def __init__(self, config):
@@ -17,27 +16,16 @@ class ESARetriever(BaseRetriever):
 		self.term_to_idx    = None
 
 	def train(self, docs, docIDs):
-		"""
-		Builds TF-IDF term-concept matrix where each document
-		is treated as a concept (ESA with Cranfield corpus).
-
-		Parameters
-		----------
-		docs : list
-			Preprocessed documents
-		docIDs : list
-			Document IDs
-		"""
+		
 
 		num_docs = len(docIDs)
 
 		print("\n" + "=" * 55)
-		print("ESARetriever: Training")
+		print("esaretriever: training")
 		print("=" * 55)
 
 		train_start = time.time()
 
-		# Step 1: Build term frequency index
 		index = {}
 
 		for i in range(num_docs):
@@ -57,14 +45,13 @@ class ESARetriever(BaseRetriever):
 					else:
 						index[t][curr_docID] += 1
 
-		# Step 2: Build term-concept TF-IDF matrix
 		self.terms       = list(index.keys())
 		self.term_to_idx = {term: i for i, term in enumerate(self.terms)}
 
 		num_terms = len(self.terms)
 
-		print(f"[Train] Vocabulary size : {num_terms} terms")
-		print(f"[Train] Number of concepts (docs) : {num_docs}")
+		print(f"vocabulary size : {num_terms} terms")
+		print(f"number of concepts (docs) : {num_docs}")
 
 		self.concept_matrix = np.zeros((num_terms, num_docs))
 
@@ -79,7 +66,6 @@ class ESARetriever(BaseRetriever):
 				tf   = posting.get(d_id, 0)
 				self.concept_matrix[i][j] = tf * idf
 
-		# Step 3: Normalize each concept column to unit length
 		for j in range(num_docs):
 			col_norm = np.linalg.norm(self.concept_matrix[:, j])
 			if col_norm > 0:
@@ -87,12 +73,11 @@ class ESARetriever(BaseRetriever):
 
 		train_time = time.time() - train_start
 
-		print(f"[Train] Training time : {train_time:.2f} seconds")
+		print(f"training time : {train_time:.2f} seconds")
 		print(f"[Memory] concept_matrix : "
 			  f"{self.concept_matrix.nbytes / (1024**2):.2f} MB "
 			  f"({num_terms} terms x {num_docs} concepts)")
 
-		# Save weights
 		weights = {
 			"concept_matrix" : self.concept_matrix,
 			"terms"          : self.terms,
@@ -101,49 +86,28 @@ class ESARetriever(BaseRetriever):
 		}
 		os.makedirs(os.path.dirname(self.weights_file), exist_ok=True)
 		pickle.dump(weights, open(self.weights_file, "wb"))
-		print(f"[Train] Weights saved to: {self.weights_file}")
+		print(f"weights saved to: {self.weights_file}")
 		print("=" * 55 + "\n")
 
 	def build_index(self, docs, docIDs):
-		"""
-		Loads weights if already trained, otherwise trains from scratch.
-
-		Parameters
-		----------
-		docs : list
-			Preprocessed documents
-		docIDs : list
-			Document IDs
-		"""
+		
 
 		self.processed_docs = docs
 		self.docIDs         = docIDs
 
 		if os.path.exists(self.weights_file):
-			print(f"\n[ESA] Loading weights from: {self.weights_file}")
+			print(f"\nloading weights from: {self.weights_file}")
 			weights          = pickle.load(open(self.weights_file, "rb"))
 			self.concept_matrix = weights["concept_matrix"]
 			self.terms          = weights["terms"]
 			self.term_to_idx    = weights["term_to_idx"]
 			self.docIDs         = weights["docIDs"]
-			print(f"[ESA] Weights loaded successfully.")
+			print(f"weights loaded successfully.")
 		else:
 			self.train(docs, docIDs)
 
 	def rank(self, queries):
-		"""
-		Rank documents for each query using ESA concept space.
-
-		Parameters
-		----------
-		queries : list
-			Preprocessed queries
-
-		Returns
-		-------
-		list
-			Ranked document IDs for each query
-		"""
+		
 
 		num_docs    = len(self.docIDs)
 		num_queries = len(queries)
@@ -151,10 +115,9 @@ class ESARetriever(BaseRetriever):
 		num_concepts = self.concept_matrix.shape[1]
 
 		print("=" * 55)
-		print("ESARetriever: Ranking")
+		print("esaretriever: ranking")
 		print("=" * 55)
 
-		# Pre-compute document concept vectors
 		doc_concept_matrix = np.dot(self.concept_matrix.T, self.concept_matrix)
 
 		rank_start      = time.time()
@@ -162,14 +125,12 @@ class ESARetriever(BaseRetriever):
 
 		for query in queries:
 
-			# Flatten query tokens
 			q_tokens = []
 			for sent in query:
 				q_tokens.extend(sent)
 
 			q_count = Counter(q_tokens)
 
-			# Build query TF-IDF vector in term space
 			q_term_vector = np.zeros(num_terms)
 
 			for term, tf in q_count.items():
@@ -180,7 +141,6 @@ class ESARetriever(BaseRetriever):
 						idf = np.log(num_concepts / df)
 						q_term_vector[i] = tf * idf
 
-			# Project query into concept space
 			q_concept = np.dot(self.concept_matrix.T, q_term_vector)
 			q_norm    = np.linalg.norm(q_concept)
 

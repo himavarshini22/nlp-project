@@ -4,7 +4,6 @@ import torch.nn as nn
 import torch.optim as optim
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-import numpy as np
 from retrievers.base_retriever import BaseRetriever
 
 class Autoencoder(nn.Module):
@@ -19,7 +18,7 @@ class Autoencoder(nn.Module):
             nn.Linear(hidden_dim, hidden_dim * 2),
             nn.ReLU(),
             nn.Linear(hidden_dim * 2, input_dim),
-            nn.Sigmoid()
+            nn.ReLU()
         )
 
     def forward(self, x):
@@ -33,6 +32,7 @@ class AutoencoderRetriever(BaseRetriever):
         self.weights_file = config.get("weights_file", "models/autoencoder_weights.pt")
         self.epochs = config.get("epochs", 10)
         self.lr = config.get("lr", 0.0001)
+        self.nonzero_weight = config.get("nonzero_weight", 10.0)
         self.docIDs = None
         self.vectorizer = TfidfVectorizer(max_features=5000)
         self.model = None
@@ -42,20 +42,23 @@ class AutoencoderRetriever(BaseRetriever):
         return [" ".join([" ".join(sent) for sent in doc]) for doc in docs]
 
     def train(self, docs):
-        print("Model not found. Training new Autoencoder model.")
+        print("model not found. training new autoencoder model.")
         flat_docs = self.flatten_docs(docs)
         X = self.vectorizer.fit_transform(flat_docs).toarray()
         X_tensor = torch.tensor(X, dtype=torch.float32)
 
         self.model = Autoencoder(X.shape[1], self.hidden_dim)
-        criterion = nn.MSELoss()
         optimizer = optim.Adam(self.model.parameters(), lr=self.lr)
-
+        
         for epoch in range(self.epochs):
             optimizer.zero_grad()
             encoded, decoded = self.model(X_tensor)
-            loss = criterion(decoded, X_tensor)
-            print(f"Epoch {epoch+1}/{self.epochs}, Loss: {loss.item():.4f}")
+            
+            mask = (X_tensor > 0).float()
+            weights = mask * self.nonzero_weight + (1.0 - mask)
+            loss = (weights * (decoded - X_tensor) ** 2).mean()
+            
+            print(f"epoch {epoch+1}/{self.epochs}, loss: {loss.item():.4f}")
             loss.backward()
             optimizer.step()
 

@@ -19,11 +19,9 @@ class SearchEngine:
     def __init__(self, args):
         self.args = args
 
-        # Load config
         with open(self.args.config, 'r') as f:
             self.config = yaml.safe_load(f)
 
-        # Create output folder if not exists
         if not os.path.exists(self.args.out_folder):
             os.makedirs(self.args.out_folder)
 
@@ -56,7 +54,6 @@ class SearchEngine:
         return self.stopwordRemover.fromList(text)
 
     def preprocessQueries(self, queries, processedDocs=None):
-        # Optional Spelling Correction
         
 
         segmentedQueries = []
@@ -94,12 +91,10 @@ class SearchEngine:
 
         json.dump(stopwordRemovedQueries, open(os.path.join(self.args.out_folder, "stopword_removed_queries.txt"), 'w'))
 
-        # Optional Query Expansion
         qe_config = self.config.get("preprocessing", {}).get("query_expansion", {})
         qe_enabled = qe_config.get("enabled", False) if isinstance(qe_config, dict) else qe_config
         
         if qe_enabled:
-            # Recreate QueryExpander if not already matched with method
             qe_method = qe_config.get("method", "fasttext") if isinstance(qe_config, dict) else "fasttext"
             self.queryExpander.method = qe_method
             
@@ -114,12 +109,6 @@ class SearchEngine:
         return stopwordRemovedQueries
 
     def preprocessDocs(self, docs):
-        # Optional Spelling Correction
-        # if self.config.get("preprocessing", {}).get("spelling_correction", False):
-        #     correctedDocs = []
-        #     for doc in docs:
-        #         correctedDocs.append(self.spellChecker.correct(doc))
-        #     docs = correctedDocs
 
         segmentedDocs = []
         for doc in docs:
@@ -185,7 +174,7 @@ class SearchEngine:
             recalls.append(recall)
             fscores.append(fscore)
 
-            print(f"Precision, Recall, F-score @ {k}: {precision}, {recall}, {fscore}")
+            print(f"prec, rec, f1: {k}: {precision}, {recall}, {fscore}")
 
             AP = self.evaluator.averagePrecision(doc_IDs_ordered, query_ids, qrels, k)
             nDCG = self.evaluator.meanNDCG(doc_IDs_ordered, query_ids, qrels, k)
@@ -193,7 +182,7 @@ class SearchEngine:
             APs.append(AP)
             nDCGs.append(nDCG)
 
-            print(f"AP, nDCG @ {k}: {AP}, {nDCG}")
+            print(f"ap, ndcg: {k}: {ap}, {ndcg}")
 
             local_metrics.append({
                 "k": k,
@@ -206,12 +195,11 @@ class SearchEngine:
 
         global_MAP = self.evaluator.meanAveragePrecision(doc_IDs_ordered, query_ids, qrels)
         global_MRR = self.evaluator.meanReciprocalRank(doc_IDs_ordered, query_ids, qrels)
-        print(f"Global MAP: {global_MAP}")
-        print(f"Global MRR: {global_MRR}")
+        print(f"global map: {global_map}")
+        print(f"global mrr: {global_mrr}")
 
         active_model = self.config.get("retrieval", {}).get("active_model", "vsm")
 
-        # Plot
         k_range = range(1, max_k + 1)
         plt.plot(k_range, precisions, label="Precision")
         plt.plot(k_range, recalls, label="Recall")
@@ -225,7 +213,6 @@ class SearchEngine:
         plt.savefig(os.path.join(self.args.out_folder, f"{active_model}_eval_plot.png"))
         plt.clf()
 
-        # Save metrics to JSON
         json_path = os.path.join(self.args.out_folder, f"{active_model}.json")
         output_data = {
             "global": {
@@ -239,7 +226,7 @@ class SearchEngine:
 
     def handleCustomQuery(self):
 
-        print("Enter query below")
+        print("enter query below")
         query = input()
 
         processedQuery = self.preprocessQueries([query])[0]
@@ -253,10 +240,9 @@ class SearchEngine:
         self.informationRetriever.build_index(processedDocs, doc_ids)
         doc_IDs_ordered = self.informationRetriever.rank([processedQuery])[0]
 
-        print("\nTop five document IDs : ")
+        print("\ntop five document ids : ")
         for id_ in doc_IDs_ordered[:5]:
             print(id_)
-
 
 if __name__ == "__main__":
 

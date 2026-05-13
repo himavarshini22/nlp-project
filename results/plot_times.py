@@ -2,12 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import os
 
-
 def plot_times():
-
-    # ---------------------------------------------------------
-    # Load CSV files
-    # ---------------------------------------------------------
 
     try:
 
@@ -21,18 +16,9 @@ def plot_times():
 
     except FileNotFoundError as e:
 
-        print(f"Error: {e}")
+        print(f"error: {e}")
 
         return
-
-    # ---------------------------------------------------------
-    # Assume CSV format:
-    #
-    # Query,Time
-    # 1,0.012
-    # 2,0.010
-    # ...
-    # ---------------------------------------------------------
 
     queries = vsm_df["Query_ID"]
 
@@ -40,17 +26,9 @@ def plot_times():
 
     kmeans_times = kmeans_df["Retrieval_Time_Seconds"]
 
-    # ---------------------------------------------------------
-    # Create figures directory
-    # ---------------------------------------------------------
-
     if not os.path.exists("figures"):
 
         os.makedirs("figures")
-
-    # ---------------------------------------------------------
-    # Plot
-    # ---------------------------------------------------------
 
     plt.figure(figsize=(12, 6))
 
@@ -84,10 +62,6 @@ def plot_times():
 
     plt.grid(True)
 
-    # ---------------------------------------------------------
-    # Save plot
-    # ---------------------------------------------------------
-
     save_path = os.path.join(
         "results",
         "retrieval_time_comparison.png"
@@ -98,10 +72,9 @@ def plot_times():
         bbox_inches='tight'
     )
 
-    print(f"Plot saved to: {save_path}")
+    print(f"plot saved to: {save_path}")
 
     plt.show()
-
 
 if __name__ == "__main__":
 

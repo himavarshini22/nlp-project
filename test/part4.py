@@ -1,10 +1,4 @@
-"""
-Run main.py first:
-    python main.py -dataset cranfield/ -out_folder output/
 
-Then run:
-    python test/part4.py -dataset cranfield/ -out_folder output/
-"""
 
 import sys
 import os
@@ -21,7 +15,6 @@ sys.path.append(
 
 from informationRetrieval import InformationRetrieval
 
-
 parser = argparse.ArgumentParser()
 
 parser.add_argument(
@@ -35,7 +28,6 @@ parser.add_argument(
 )
 
 args = parser.parse_args()
-
 
 docs_json = json.load(
     open(
@@ -86,7 +78,6 @@ doc_ids = [d["id"] for d in docs_json]
 
 num_queries = len(queries_json)
 
-
 ir = InformationRetrieval()
 
 ir.buildIndex(
@@ -96,7 +87,6 @@ ir.buildIndex(
 
 all_ranked = ir.rank(processed_queries)
 
-
 def get_relevant(query_id):
 
     return [
@@ -105,14 +95,12 @@ def get_relevant(query_id):
         if int(e["query_num"]) == int(query_id)
     ]
 
-
 def get_title(doc_id):
 
     for d in docs_json:
 
         if d["id"] == doc_id:
             return d["title"]
-
 
 def precision_at_k(ranked, relevant, k):
 
@@ -124,15 +112,13 @@ def precision_at_k(ranked, relevant, k):
         ) / k
     )
 
-
 raw_vocab = set(
     w
     for d in docs_json
     for w in d["body"].lower().split()
 )
 
-
-print("\n--- Queries with Precision@10 = 0 ---\n")
+print("\n--- queries with precision@10 = 0 ---\n")
 
 shown = 0
 
@@ -152,18 +138,17 @@ for i in range(num_queries):
 
     if precision_at_k(ranked, relevant, 10) == 0:
 
-        print(f"Q{qid}: {queries_json[i]['query']}")
+        print(f"q{qid}: {queries_json}")
 
-        print(f"  top-5 retrieved : {ranked[:5]}")
+        print(f"  top-5 retrieved : {ranked}")
 
-        print(f"  relevant docs   : {relevant[:5]}")
+        print(f"  relevant docs   : {relevant}")
 
         print()
 
         shown += 1
 
-
-print("\n--- Queries with OOV terms ---\n")
+print("\n--- queries with oov terms ---\n")
 
 shown = 0
 
@@ -193,7 +178,7 @@ for i in range(num_queries):
             f"{queries_json[i]['query']}"
         )
 
-        print(f"  OOV terms           : {oov}")
+        print(f"  oov terms           : {oov}")
 
         print(
             f"  after preprocessing : "
@@ -204,8 +189,7 @@ for i in range(num_queries):
 
         shown += 1
 
-
-print("\n--- Relevant docs ranked below position 100 ---\n")
+print("\n--- relevant docs ranked below position 100 ---\n")
 
 shown = 0
 
@@ -231,7 +215,7 @@ for i in range(num_queries):
 
     if low:
 
-        print(f"Q{qid}: {queries_json[i]['query']}")
+        print(f"q{qid}: {queries_json}")
 
         for doc_id, rank in sorted(
             low,
