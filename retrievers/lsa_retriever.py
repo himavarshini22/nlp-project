@@ -14,11 +14,11 @@ class LSARetriever(BaseRetriever):
 
         self.weights_file = config.get("weights_file", "models/lsa_weights.pkl")
 
-        self.vectorizer = None   # term-to-index mapping + index
-        self.svd        = None   # fitted TruncatedSVD object
-        self.normalizer = None   # fitted Normalizer
-        self.doc_vectors = None  # LSA document matrix (num_docs x k)
-        self.docIDs     = None   # list of document IDs
+        self.vectorizer = None   
+        self.svd        = None   
+        self.normalizer = None   
+        self.doc_vectors = None  
+        self.docIDs     = None   
 
     def train(self, docs, docIDs):
         
@@ -31,7 +31,7 @@ class LSARetriever(BaseRetriever):
             curr_docID = docIDs[i]
             tokens = []
             for sentence in doc:
-                tokens.extend(sentence)          # flatten sentences → tokens
+                tokens.extend(sentence)         
 
             for t in tokens:
                 if t not in index:
@@ -50,19 +50,19 @@ class LSARetriever(BaseRetriever):
 
         for term, posting in index.items():
             i = term_to_idx[term]
-            df  = len(posting)                        # document frequency
-            idf = np.log(num_docs / df)               # inverse doc frequency
+            df  = len(posting)                       
+            idf = np.log(num_docs / df)               
 
             for j, d_id in enumerate(docIDs):
-                tf = posting.get(d_id, 0)             # term frequency in doc
-                D[i][j] = tf * idf                    # TF-IDF weight
+                tf = posting.get(d_id, 0)             
+                D[i][j] = tf * idf                    
 
         D_T = D.T
 
         k = min(self.components, num_docs - 1, num_terms - 1)
 
         self.svd = TruncatedSVD(n_components=k, random_state=42)
-        lsa_matrix = self.svd.fit_transform(D_T)      # shape: (num_docs, k)
+        lsa_matrix = self.svd.fit_transform(D_T)     
 
         self.normalizer = Normalizer(copy=True)
         self.doc_vectors = self.normalizer.fit_transform(lsa_matrix)
@@ -128,16 +128,16 @@ class LSARetriever(BaseRetriever):
             Q_vector = np.zeros(num_terms)
 
             for term, tf in q_count.items():
-                if term in term_to_idx:              # skip OOV terms
+                if term in term_to_idx:              
                     i   = term_to_idx[term]
                     df  = len(index[term])
                     idf = np.log(num_docs / df)
                     Q_vector[i] = tf * idf
 
-            Q_lsa = self.svd.transform(Q_vector.reshape(1, -1))   # (1, k)
-            Q_lsa = self.normalizer.transform(Q_lsa)               # normalize
+            Q_lsa = self.svd.transform(Q_vector.reshape(1, -1))   
+            Q_lsa = self.normalizer.transform(Q_lsa)               
 
-            scores = np.dot(self.doc_vectors, Q_lsa.T).flatten()   # (num_docs,)
+            scores = np.dot(self.doc_vectors, Q_lsa.T).flatten()  
 
             scored_docs = list(zip(docIDs, scores))
             scored_docs.sort(key=lambda x: x[1], reverse=True)
