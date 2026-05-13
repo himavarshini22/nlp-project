@@ -8,31 +8,20 @@ from sklearn.preprocessing import normalize
 from sklearn.decomposition import TruncatedSVD
 from sklearn.metrics import silhouette_score
 
-
 def find_optimal_k():
 
-    print("Loading TF-IDF matrix...")
+    print("loading tf-idf matrix")
 
     try:
-        # rows -> documents
-        # cols -> terms
         df = pd.read_csv("results/tfidf_matrix.csv", index_col=0)
 
     except FileNotFoundError:
-        print("Error: tfidf_matrix.csv not found.")
+        print("error: tfidf_matrix.csv not found.")
         return
-
-    # ---------------------------------------------------------
-    # Convert dataframe to numpy array
-    # ---------------------------------------------------------
 
     X = df.values
 
-    print(f"Original matrix shape: {X.shape}")
-
-    # ---------------------------------------------------------
-    # L2 NORMALIZATION
-    # ---------------------------------------------------------
+    print(f"original matrix shape: {x.shape}")
 
     X_normalized = normalize(
         X,
@@ -40,42 +29,7 @@ def find_optimal_k():
         axis=1
     )
 
-    print("L2 normalization completed.")
-
-    # ---------------------------------------------------------
-    # SVD / LSA DIMENSIONALITY REDUCTION
-    # ---------------------------------------------------------
-
-    # n_components = min(
-    #     100,
-    #     X_normalized.shape[1] - 1
-    # )
-
-    # svd = TruncatedSVD(
-    #     n_components=n_components,
-    #     random_state=42
-    # )
-
-    # X_reduced = svd.fit_transform(
-    #     X_normalized
-    # )
-
-    # print("SVD completed.")
-
-    # print(f"Reduced matrix shape: {X_reduced.shape}")
-
-    # explained_variance = (
-    #     svd.explained_variance_ratio_.sum()
-    # )
-
-    # print(
-    #     f"Total explained variance: "
-    #     f"{explained_variance:.4f}"
-    # )
-
-    # ---------------------------------------------------------
-    # K RANGE
-    # ---------------------------------------------------------
+    print("l2 normalization completed.")
 
     max_k = min(
         20,
@@ -88,7 +42,7 @@ def find_optimal_k():
 
     silhouette_scores = []
 
-    print("\nRunning K-Means...\n")
+    print("\nrunning k-means\n")
 
     for k in k_values:
 
@@ -121,16 +75,8 @@ def find_optimal_k():
             f"Silhouette={silhouette:.4f}"
         )
 
-    # ---------------------------------------------------------
-    # CREATE FIGURES DIRECTORY
-    # ---------------------------------------------------------
-
     if not os.path.exists("figures"):
         os.makedirs("figures")
-
-    # ---------------------------------------------------------
-    # ELBOW PLOT
-    # ---------------------------------------------------------
 
     plt.figure(figsize=(10, 6))
 
@@ -165,10 +111,6 @@ def find_optimal_k():
     )
 
     plt.show()
-
-    # ---------------------------------------------------------
-    # SILHOUETTE SCORE PLOT
-    # ---------------------------------------------------------
 
     plt.figure(figsize=(10, 6))
 
@@ -205,10 +147,6 @@ def find_optimal_k():
 
     plt.show()
 
-    # ---------------------------------------------------------
-    # BEST K
-    # ---------------------------------------------------------
-
     best_k = k_values[
         np.argmax(silhouette_scores)
     ]
@@ -230,7 +168,6 @@ def find_optimal_k():
     )
 
     print("--------------------------------------")
-
 
 if __name__ == "__main__":
 

@@ -116,12 +116,12 @@ class SearchEngine:
         return stopwordRemovedQueries
 
     def preprocessDocs(self, docs):
-        # Optional Spelling Correction
-        # if self.config.get("preprocessing", {}).get("spelling_correction", False):
-        #     correctedDocs = []
-        #     for doc in docs:
-        #         correctedDocs.append(self.spellChecker.correct(doc))
-        #     docs = correctedDocs
+        Optional Spelling Correction
+        if self.config.get("preprocessing", {}).get("spelling_correction", False):
+            correctedDocs = []
+            for doc in docs:
+                correctedDocs.append(self.spellChecker.correct(doc))
+            docs = correctedDocs
 
         segmentedDocs = []
         for doc in docs:

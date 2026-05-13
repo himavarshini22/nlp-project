@@ -8,7 +8,6 @@ from sklearn.cluster import KMeans
 
 from retrievers.base_retriever import BaseRetriever
 
-
 class KMeansRetriever(BaseRetriever):
 
     def __init__(self, config):
@@ -31,13 +30,10 @@ class KMeansRetriever(BaseRetriever):
         self.doc_clusters = None
         self.times = []
 
-    # -------------------------------------------------------------
-
     def train(self, docs, docIDs):
 
         index = {}
 
-        # Build inverted index
         for i in range(len(docIDs)):
 
             curr_docID = docIDs[i]
@@ -74,7 +70,6 @@ class KMeansRetriever(BaseRetriever):
 
         self.idf = {}
 
-        # Build TF-IDF matrix
         self.D = np.zeros((num_terms, num_docs))
 
         for term, posting in index.items():
@@ -91,7 +86,6 @@ class KMeansRetriever(BaseRetriever):
 
                 self.D[i][j] = tf * self.idf[term]
 
-        # KMeans clustering on document vectors
         self.kmeans = KMeans(
             n_clusters=self.n_clusters,
             random_state=42,
@@ -105,7 +99,6 @@ class KMeansRetriever(BaseRetriever):
                 os.path.dirname(self.weights_file),
                 exist_ok=True
             )
-        # Save everything
         with open(self.weights_file, "wb") as f:
 
             pickle.dump({
@@ -117,8 +110,6 @@ class KMeansRetriever(BaseRetriever):
                 "doc_clusters": self.doc_clusters,
                 "docIDs": docIDs
             }, f)
-
-    # -------------------------------------------------------------
 
     def build_index(self, docs, docIDs):
 
@@ -139,8 +130,6 @@ class KMeansRetriever(BaseRetriever):
         else:
 
             self.train(docs, docIDs)
-
-    # -------------------------------------------------------------
 
     def rank(self, queries):
 
@@ -163,7 +152,6 @@ class KMeansRetriever(BaseRetriever):
 
             Q_vector = np.zeros(num_terms)
 
-            # Build query TF-IDF vector
             for term, tf in q_count.items():
 
                 if term in self.term_to_idx:
@@ -172,12 +160,10 @@ class KMeansRetriever(BaseRetriever):
 
                     Q_vector[i] = tf * self.idf[term]
 
-            # Predict nearest cluster
             cluster_id = self.kmeans.predict(
                 [Q_vector]
             )[0]
 
-            # Retrieve docs only from same cluster
             cluster_doc_indices = np.where(
                 self.doc_clusters == cluster_id
             )[0]
