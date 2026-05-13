@@ -1,0 +1,902 @@
+[
+  {
+    "query number": 1,
+    "query": "what simuilarity lasw must be obeyed when contsructing aeroelastic models of heated high speed aircraft ."
+  },
+  {
+    "query number": 2,
+    "query": "what are the structural abd aweroelastic problems associated with flight of jigh speefd aircraft ."
+  },
+  {
+    "query number": 3,
+    "query": "what probems of heat conduction in composite slabs have been spolved so far ."
+  },
+  {
+    "query number": 4,
+    "query": "can a criterio be developed to shiw empirically the validity of flow solutipons gfor chemically reacting gas mixtures based on the simplifying assumption of instantaneous local chemical equilibrium ."
+  },
+  {
+    "query number": 5,
+    "query": "what chemicla kineti system is applicable to hypersonic aerodynamic problems ."
+  },
+  {
+    "query number": 6,
+    "query": "what theoretical and experimental guideds do we hqve as to turbulenrt couette fklow behaviour ."
+  },
+  {
+    "query number": 7,
+    "query": "is it possbile to relate tghe aavilable pressure distributions for an ogive fotebody at zero angle of attack to the lower surface pressures of an equivalent ogive forebody at angle of attack ."
+  },
+  {
+    "query number": 8,
+    "query": "what methdos -dash exact or approximate -dash rae presetnly avaiable for predicting bpdy pressures at angel of attack."
+  },
+  {
+    "query number": 9,
+    "query": "papers on internal /slip flow/ heat rtansfer studies ."
+  },
+  {
+    "query number": 10,
+    "query": "are real-gas transport properties gor sir available over a wide arnge of enthalpies and densitiws ."
+  },
+  {
+    "query number": 11,
+    "query": "is it possible to find an analytical, simliar solution of the strong blast wave problem in the newtonian apperoximation ."
+  },
+  {
+    "query number": 12,
+    "query": "how can the aerodynanic pefrormance of channle flow ground effect machines be calculated ."
+  },
+  {
+    "query number": 13,
+    "query": "waht is the basic mechanism of the transonic aileron buzz ."
+  },
+  {
+    "query number": 14,
+    "query": "paprers on shock-sound wave interaction ."
+  },
+  {
+    "query number": 15,
+    "query": "amterial properties of photoelastic msaterials ."
+  },
+  {
+    "query number": 16,
+    "query": "can thwe transverse potential flow abut a boyd of revolution be calculated efficiently by an electronic computer ."
+  },
+  {
+    "query number": 17,
+    "query": "can the three-dimensional problem of a transverse potential fliw abut a bodt of revolutin be reduxced to a two-dimensional problem ."
+  },
+  {
+    "query number": 18,
+    "query": "qare experimental pressure distributuons on bodies of revolution at ange of attsack available ."
+  },
+  {
+    "query number": 19,
+    "query": "does theer exist a good basic treatment of the dynamics of re-entry combinng consideration of realistic effects with relative simplicity of results ."
+  },
+  {
+    "query number": 20,
+    "query": "has anyone fotrmally deternined the influence of jole heating, oroduced by the induvced current, in magnetohydrodynamic frree convection flows under genersl conditions ."
+  },
+  {
+    "query number": 21,
+    "query": "why does ythe compressibility transformation fail to correlate the high speed data for helium and air ."
+  },
+  {
+    "query number": 22,
+    "query": "did anyon else discover htat the turbulent skin friction is not over sensitive to the nature of hte variation of the viscosity with temperature ."
+  },
+  {
+    "query number": 23,
+    "query": "what progress hs been made in research on unsteady aerodynamics ."
+  },
+  {
+    "query number": 24,
+    "query": "what are the factors which influence the time required to invert large structural matrices ."
+  },
+  {
+    "query number": 25,
+    "query": "does a practical fklow follow the theretical concepts or the interaction between adjacemt blade rows of a supersonic cadscade ."
+  },
+  {
+    "query number": 26,
+    "query": "what is a single approximate formula for the displacement thickness of a laminar boundaery layer in compressible flow on a flat plate ."
+  },
+  {
+    "query number": 27,
+    "query": "how is the drsign of rinhg or part ring wings by linear theory affected by thickness ."
+  },
+  {
+    "query number": 28,
+    "query": "whta application has the linear theory design of curved wings ."
+  },
+  {
+    "query number": 29,
+    "query": "whta is te effect of cross sectional shape on the lfow over sipmle delta wings with sharp eading edges ."
+  },
+  {
+    "query number": 30,
+    "query": "papers on flow visualization on slender conical wimgs ."
+  },
+  {
+    "query number": 31,
+    "query": "what size of end plate cabn be safely used to simulate two-dimensional flow conditions over a bluff cylindrical body of finite aspect ratio ."
+  },
+  {
+    "query number": 32,
+    "query": "to find an apptoximate correction for thickness in slender thin-wing theory ."
+  },
+  {
+    "query number": 33,
+    "query": "how do interference-free longitudinal stability measurements (made using free-flight models) compare with similar measurement made in a low-blockage wind tunnel ."
+  },
+  {
+    "query number": 34,
+    "query": "have wind tunnel intrerference effects been investigated on a systematic basis ."
+  },
+  {
+    "query number": 35,
+    "query": "are there any papers dealing with acousic wve propagation in reacting gases ."
+  },
+  {
+    "query number": 36,
+    "query": "has anyone investigated relaation effects on gaseosu heat transfer to a suddenly heated wall ."
+  },
+  {
+    "query number": 37,
+    "query": "sre there any theoretical mehtods for predicting base pressure ."
+  },
+  {
+    "query number": 38,
+    "query": "odes teransition in thw hypersonic wake depend on body geometry and size"
+  },
+  {
+    "query number": 39,
+    "query": "ohw can one dtect transition phenomeba in boundary layers ."
+  },
+  {
+    "query number": 40,
+    "query": "how can one detect transition phenomena in hypersonic wakes ."
+  },
+  {
+    "query number": 41,
+    "query": "has anyone investigated and developed a simple moel for the vortex wake behind a cruciform wing ."
+  },
+  {
+    "query number": 42,
+    "query": "what is a criterion that the transonic flow around an airfol with a round leading edge be validly analyzed by te linearized transonic flow theory ."
+  },
+  {
+    "query number": 43,
+    "query": "can the transonic flow around an arbitrary smoth thin airfoil be analysed in a simple approximate wya ."
+  },
+  {
+    "query number": 44,
+    "query": "what arw the details of the rigorouds kinetic theory of gases . (chapman-enskog theory) ."
+  },
+  {
+    "query number": 45,
+    "query": "has anyone investigated th effetc of surface mass transfer on hyeprsonic viscous interactions ."
+  },
+  {
+    "query number": 46,
+    "query": "what is the combined effect of surface heat and mass transfer on hypersonic flow ."
+  },
+  {
+    "query number": 47,
+    "query": "what are the existing solutions for hypersonic viscous interactions over an insulated flqt plate ."
+  },
+  {
+    "query number": 48,
+    "query": "what controls leading-edge attachment at transoic speeds ."
+  },
+  {
+    "query number": 49,
+    "query": "can thr three-point boundary-value problem for the blasius equation be ibntegrated numerically, ysing suitable transformations, without iterqtion on the boundary conditiobns ."
+  },
+  {
+    "query number": 50,
+    "query": "what are the effects of small amounts of gas rarefaction on the characteristics of hte boundary layers on slender boides of revolution ."
+  },
+  {
+    "query number": 51,
+    "query": "what is the available information prtaining to boundary layers on very slender bodies of revolution in continuum flow (the ?transverse curvature effect) ."
+  },
+  {
+    "query number": 52,
+    "query": "what is the available information pertaininhg to the effect of slight rarefaction on boundart layer flows (the ?slip? effect) ."
+  },
+  {
+    "query number": 53,
+    "query": "what investigations have been made of the flow field about a bosy moving through a rarefied, partially ionized gas in the presence of a magneticfield ."
+  },
+  {
+    "query number": 54,
+    "query": "how is the heat transfer downstream of the mass transgfer regin effected by mass transfer at the node of a blunted cone ."
+  },
+  {
+    "query number": 55,
+    "query": "to wha extent can the available informaiton for incompressible boundary layers be applied to problems involving compressible boundary layers ."
+  },
+  {
+    "query number": 56,
+    "query": "to what extent can readily available steady-state aerodynamic data be tuilized to predict lifting-surface flutter characeristics ."
+  },
+  {
+    "query number": 57,
+    "query": "what are the significant steady and non-steady glow characteristics which affect the flutter mechanism ."
+  },
+  {
+    "query number": 58,
+    "query": "is it possible to determine rates of forced convective heat tramnsfer from heated ylinders of non-circular cross-section, (the fkluid flow being along the generators) ."
+  },
+  {
+    "query number": 59,
+    "query": "how much is known about boundary layer flows along non-circular cylinders ."
+  },
+  {
+    "query number": 60,
+    "query": "is there any simple, ubt practical, methd for nuemrical integration of the mixing problem (i.e. the blasius probem witgh three-point boundaty conditions) ."
+  },
+  {
+    "query number": 61,
+    "query": "does there exist a closed-form expression for thre local heat transfer around a yawed cylinder ."
+  },
+  {
+    "query number": 62,
+    "query": "hw far around a cylinder and under whqt conditions of flow, if any, is rhe velocity juts outside of the boundary layer a linear function of thre distance around the cylinder ."
+  },
+  {
+    "query number": 63,
+    "query": "where can i find pressure data on siurfaces of swept cylinders ."
+  },
+  {
+    "query number": 64,
+    "query": "can't the static deflection shapes be used in opredicting flutter in place of vibrational shapes . if so, ca we provide a jsutification by means of an example ."
+  },
+  {
+    "query number": 65,
+    "query": "does the boundary layer on a flat plate in a sehar flwo inducr a pressure gradient ."
+  },
+  {
+    "query number": 66,
+    "query": "can the ptocedure of matching inner and outer solutions for a vicous flow problem be applied when thr mqin straem is a shaer flow ."
+  },
+  {
+    "query number": 67,
+    "query": "can series expansions be fonud fot hte boundary layer on a flsat plate in a sehar flow ."
+  },
+  {
+    "query number": 68,
+    "query": "what possible techniques are available or computing the injection distribition corresponding to an isothermal transpiration cooled hemisphere ."
+  },
+  {
+    "query number": 69,
+    "query": "what is known regarding asymptotic solutions to the exact boundary laywr ewquations ."
+  },
+  {
+    "query number": 70,
+    "query": "previous solutions to the boundary layer similarity equations ."
+  },
+  {
+    "query number": 71,
+    "query": "experimental results on hypersonic viscous interaciton ."
+  },
+  {
+    "query number": 72,
+    "query": "qwhat hss been done about viscous interactions in rrelatively lpw reynolds number flows, particularly at high mach numbers ."
+  },
+  {
+    "query number": 73,
+    "query": "whqat rloe does the effect of chemiacl reaction (particularly when iout of equilibrium) play in the siilitude lasw governing hypersonic flows obver slende aerodynamic bodies ."
+  },
+  {
+    "query number": 74,
+    "query": "how significant is thwe possible pressure of a dissociated free stream with respect to the realization of hypersobic simulation in high enthalpy wnd tunnels ."
+  },
+  {
+    "query number": 75,
+    "query": "do tge discrepancies among crurent analyses of the virticity effect on stagnation-point heat transfer result primarily from the ifferences in the viscosity-temperature klaw assumwd ."
+  },
+  {
+    "query number": 76,
+    "query": "how far can one tust the linear viscosity-temperature solution adssumed in som of the analyses of hypersonix shock layer at low reynolds niumber ."
+  },
+  {
+    "query number": 77,
+    "query": "hwo cloes is the compatison of the shock ayer theory with existing experimentas in the low reynolds number (merged-layer) egime ."
+  },
+  {
+    "query number": 78,
+    "query": "has anyone xplained the kink in the surge line of a multi-stage axial compressor ."
+  },
+  {
+    "query number": 79,
+    "query": "hae any aerodynamic derivatives been measurred at hypersonic mach numbers and comparison been made with theoretical work ."
+  },
+  {
+    "query number": 80,
+    "query": "ar methods of measiuring aerodynamic derivatives availqble whicjh could be adopted for uae in short eunning tinme facilities ."
+  },
+  {
+    "query number": 81,
+    "query": "wha are wind-tunnel corrections for a two-dimensional aerofoil mounted off-centre in a tunnel ."
+  },
+  {
+    "query number": 82,
+    "query": "how do kuchemann's and multhopp's metods for calculating lifrt distributions on swept wings in subsonic folw vompare with each other and with experment ."
+  },
+  {
+    "query number": 83,
+    "query": "what is he present state of the theory of quasi-conical flows ."
+  },
+  {
+    "query number": 84,
+    "query": "references on hte methods available for accurately estimating aerodynamic jheat transfer to conical bdies for both lamianr nd turbulent flow ."
+  },
+  {
+    "query number": 85,
+    "query": "what parameters can seriously influence natural transition dfrom laminar to turbulent dflow on a mpodel in a wind tunnekl ."
+  },
+  {
+    "query number": 86,
+    "query": "can a satisfactory experimental technique be deevloped for measuring oscillatory derivatives on slender sting-mounted models in supersonic wind tunnels ."
+  },
+  {
+    "query number": 87,
+    "query": "ewhat effect gas tjhe boundary layer in modiftying the basic inviscid flow behind thr shock, neglecting effects of leading edgr and corner ."
+  },
+  {
+    "query number": 88,
+    "query": "how does a satellite orbit contract under the qaction of air drag in an atmosphere in which the scael height varies with altitude ."
+  },
+  {
+    "query number": 89,
+    "query": "hoq is th flow at transonic speeds about a delta wing different frpom that on a closely-related tapered sweptback wing ."
+  },
+  {
+    "query number": 90,
+    "query": "recent data on shock-induced boundary-layer separation ."
+  },
+  {
+    "query number": 91,
+    "query": "what interference effects aee likely at transonic soeeds ."
+  },
+  {
+    "query number": 92,
+    "query": "gvien complerte freedom in the design of an airplane, what procedure would be used in order to minimize sonic boom intensity, and is there a limit to the degree of minimizing that can be accomplished ."
+  },
+  {
+    "query number": 93,
+    "query": "can methane-air combustion product be used as a hypersonic test medium and predict, within experimental accuracies, the results obtained in air ."
+  },
+  {
+    "query number": 94,
+    "query": "what is the theoretical heat transfer rate at the stagnation point of a blnut body ."
+  },
+  {
+    "query number": 95,
+    "query": "whqt is the theoretical heat transfer distribution aound a hemsphere ."
+  },
+  {
+    "query number": 96,
+    "query": "hqs nyone investigated the unsteadt lift distributions on finite wnigs in subsonic flow ."
+  },
+  {
+    "query number": 97,
+    "query": "what information is vailable for dynamic response of airplanes to gusts or blasts in the susbonic regime ."
+  },
+  {
+    "query number": 98,
+    "query": "will forward or apex located controls be effective at lwo subsinic spweeds abd ohw do they compare with conbentional trailing-edge flaps"
+  },
+  {
+    "query number": 99,
+    "query": "given that an uncontrolled vehickle wlil tumble as it enters an atmosphere, is it possible to predict when and hiow it will sto tumbling and its subsequent motion ."
+  },
+  {
+    "query number": 100,
+    "query": "what are the effects of initial imperfections on thr leastic buckling of cylindrical shells under sxial compression ."
+  },
+  {
+    "query number": 101,
+    "query": "why does the incremenal theory and the deformation theory of plastixc stress-strain relationship differ greatkly when appiled to stabikityproblems ."
+  },
+  {
+    "query number": 102,
+    "query": "basic dynamic characteristics of structures continuous over many spans ."
+  },
+  {
+    "query number": 103,
+    "query": "is the information on the buckling of sandwich sphere availablw ."
+  },
+  {
+    "query number": 104,
+    "query": "can the laod deformation characteristics of a beam be obtained with the mterial beinf inelastic adn a non uniform tempertaure being present ."
+  },
+  {
+    "query number": 105,
+    "query": "what is the egffect of an internal liquid column on the breathing vibrations of a cylindrical shell ."
+  },
+  {
+    "query number": 106,
+    "query": "experimental techniques in shell vibration ."
+  },
+  {
+    "query number": 107,
+    "query": "in summarizong theoreticakl and experimental work on yhe behaviour of a typical aircraft dtructure in a noise environment is it possble to develop a design procedure ."
+  },
+  {
+    "query number": 108,
+    "query": "what ata is there on the fatigue of structures undr acoustic loading ."
+  },
+  {
+    "query number": 109,
+    "query": "panels subjected to aerodynamic heatign ."
+  },
+  {
+    "query number": 110,
+    "query": "can increasing the edge loading of a plate beyond the critical value for buckling change the bucklung mode ."
+  },
+  {
+    "query number": 111,
+    "query": "have the effects of an elasytic edge restrant been considered in previous papers on panel flutter ."
+  },
+  {
+    "query number": 112,
+    "query": "has the solution of the clamped plate problem, in rhe classical theory of bending, eben reduced to two successive membrane boundsry value problems ."
+  },
+  {
+    "query number": 113,
+    "query": "what data exists on iscillatory aerodynamic forces on control suefaces at transonic mach numbers ."
+  },
+  {
+    "query number": 114,
+    "query": "it is not likely that the airforcws on a wing of general planform oscillating in transonic flow can be determoned by pruely analyrical methods . is it possible to determine the airforces on a single particular planform, such as the rectangular one by such nmethod ."
+  },
+  {
+    "query number": 115,
+    "query": "is the problem of similarity for representtive investigations of aeroelastic effects in heated flow as intractable as prevoius investigations imply ."
+  },
+  {
+    "query number": 116,
+    "query": "hat is the magnitude and distribution of lift ovetr the cone and yhe cylindrical portion of a cone-cylinder configration ."
+  },
+  {
+    "query number": 117,
+    "query": "is there any information on how teh addition of a /boat-tail/ affects hte normal force on the bdoy of various angles of incidence ."
+  },
+  {
+    "query number": 118,
+    "query": "what aee the aerodynamic interference effects on the fin ligft and bofy lift of a fin-body combination ."
+  },
+  {
+    "query number": 119,
+    "query": "what is the effect of initial axisymmetric deviations form circularity on the non linear (large-deflection) load-deflection response of cylinders under hydrostatic predssure ."
+  },
+  {
+    "query number": 120,
+    "query": "are previous analyses of circumferential thermal buckling of circular cylindrical shells unnecessarily involved or een inaccurate due to the assumed forms of buckling mode ."
+  },
+  {
+    "query number": 121,
+    "query": "what papers are there dealing with circumferential buckling either thermal bucklibg or due to mechanical loading ."
+  },
+  {
+    "query number": 122,
+    "query": "what analytical investigations hae bene made of the stability of conical shells . how do rthe results compare with experiment ."
+  },
+  {
+    "query number": 123,
+    "query": "has any wrok been done on deterining the nature of compressible viscous flow in a straight channel ."
+  },
+  {
+    "query number": 124,
+    "query": "in what areas, other than loqw density wnd tunnel flows, is viscous compressible flow in slender channels a provlem . what analytical investigations have ben made of the stability of conical shells . how do the reuslts compare with experiment ."
+  },
+  {
+    "query number": 125,
+    "query": "jet interference with supersomnic flow -dash experimental papers ."
+  },
+  {
+    "query number": 126,
+    "query": "thrust vetor xcontrol by fluid injectuon -dash papers ."
+  },
+  {
+    "query number": 127,
+    "query": "is it possible to obtain a reasonably simple analytical solutio to the jeat equation for an exponentoal (in time) heat input ."
+  },
+  {
+    "query number": 128,
+    "query": "has anyone prorgammed a pump design method fot a high-speed digital copmuter ."
+  },
+  {
+    "query number": 129,
+    "query": "has anyone derived simplified pimp deign equation friom the fundamental three-dimensional equations for incompressible nonviscous flow ."
+  },
+  {
+    "query number": 130,
+    "query": "what are he flutter characteristics of the exposed skin pabnels of the x-15 vertical stabilizer when dubjected to aerodynamic hating ."
+  },
+  {
+    "query number": 131,
+    "query": "wjhat agreement is found between theoretically predicted instability times anfd experimentally measured collapse times for comprwssed columns in creep ."
+  },
+  {
+    "query number": 132,
+    "query": "theoretical studies of creep buckling ."
+  },
+  {
+    "query number": 133,
+    "query": "experimental studies of crwep vuckling ."
+  },
+  {
+    "query number": 134,
+    "query": "is it possible to vorrelate the results on ythe crweep buckling of widely diffwrent structures iwthin the framewor of a single ytheory ."
+  },
+  {
+    "query number": 135,
+    "query": "what are the epxerimental results for th creep buckilng of columns ."
+  },
+  {
+    "query number": 136,
+    "query": "what are the resukts for hte creep buckling of round tubes under ezxternal pressure ."
+  },
+  {
+    "query number": 137,
+    "query": "have any analytical studies been conducted on the time-to-failure mechanism associated with creep collaps for a long circular cylinrdical shell whuch exhibits both primary nad secondary crepe as well as elastic deformations under various distibuted froce systems ."
+  },
+  {
+    "query number": 138,
+    "query": "hsas the effect of initial stresses, on the frequencies of vibration of cicrular cylindrical shells, been inevstigated ."
+  },
+  {
+    "query number": 139,
+    "query": "has thre effec of the change of initial pressure dye to deformation, on the frequencies of vibration of circular cylindrical shlls bene investigated ."
+  },
+  {
+    "query number": 140,
+    "query": "hwat are teh discontinuity stresses at junctinos in pressurized structures ."
+  },
+  {
+    "query number": 141,
+    "query": "what analytical solutions are avialable for stresses in edge-loaded dhells of revolution ."
+  },
+  {
+    "query number": 142,
+    "query": "what dome vontours minimize discontinuity stresses when used as closures on cylindrical pressure vssels ."
+  },
+  {
+    "query number": 143,
+    "query": "qhat general solutions for ythe stresses in pressurized shels of revolution ar available ."
+  },
+  {
+    "query number": 144,
+    "query": "ca studies of pure membrane cylinders having no wall bending stiffness but maitaining their shape by virtue of internal pressure provide any insight into hte behavioir of pressurized cylinders with finite wall stiffness ."
+  },
+  {
+    "query number": 145,
+    "query": "wht are the bwest experimental data and clasasical smakl delfection tehory analyaes available for pressurized cylniders in bending ."
+  },
+  {
+    "query number": 146,
+    "query": "does a mwembrane theory exidt by wjich the behavioyur of pressurize membrane cylinders in bending csan be predicted ."
+  },
+  {
+    "query number": 147,
+    "query": "what are the equations which definr the stability of simply supported corrugated core andwich cylinders ."
+  },
+  {
+    "query number": 148,
+    "query": "papers on smalk deflection theory for bucking of sandwich cylinders ."
+  },
+  {
+    "query number": 149,
+    "query": "has anyone developed an analysis which accurately establishes the larg deflection behaviour of conical shells ."
+  },
+  {
+    "query number": 150,
+    "query": "what is the magnitude of second-order wing-body interfeence at high spuersonic ach number ."
+  },
+  {
+    "query number": 151,
+    "query": "wat is the vbest teoretical method for calculating pressure on the surface of a wimng alone ."
+  },
+  {
+    "query number": 152,
+    "query": "how can the effect of the boundary-layer on wing pressure be calculated, and what is its magnitude ."
+  },
+  {
+    "query number": 153,
+    "query": "how should the navier-stokes difference equatinos be solved ."
+  },
+  {
+    "query number": 154,
+    "query": "which iterative methiod for splving linear elliptic difference equatoins is most rapidly convergent ."
+  },
+  {
+    "query number": 155,
+    "query": "twechnical repory on measurement of ablation during flight ."
+  },
+  {
+    "query number": 156,
+    "query": "what qualitatice nad quantitative material is available on ablatin mtaerials research ."
+  },
+  {
+    "query number": 157,
+    "query": "have flow fields been calculated for blunt-nosed bodies sand compared with experiment for a wide range of frew straem consitions an body shpaes ."
+  },
+  {
+    "query number": 158,
+    "query": "what are the available properties of high-temperature air ."
+  },
+  {
+    "query number": 159,
+    "query": "what is the magntiude of aerodynamic damping in flexible vibration omdes of a slender body of revolution characteristic of launch vehiclrs ."
+  },
+  {
+    "query number": 160,
+    "query": "compressive circumferential stresses in a torispherical shell eveal the possibility of buckling uder ibternal pressure . has antyone investigqted for which ranges of dhell praameters these stresdses are sufficiently large to cause ekastic bucjkling ."
+  },
+  {
+    "query number": 161,
+    "query": "is there an integral method to gibve a single and sufficiently accurate method of calculating the laminar separate point for vqrious incompressible and compressible boundary layers witgh zero heat transfer ."
+  },
+  {
+    "query number": 162,
+    "query": "hat accurate or exact solutions of the laminar separation point for vraious incompressible and compressinle boundary layers with zero haet trasfer are available ."
+  },
+  {
+    "query number": 163,
+    "query": "can the hypersoinc similarity results be applied to thre technique of predicting surface pressures of an ogive forebody at angle of attack ."
+  },
+  {
+    "query number": 164,
+    "query": "what determines the onseyt of shock-induced boundary-layer separation ."
+  },
+  {
+    "query number": 165,
+    "query": "aer the stable profiles of a compressible boundary layer induced by a oving wave known ."
+  },
+  {
+    "query number": 166,
+    "query": "are there experimental results on the stability of a compressible boundary layer inuced by a moving wave ."
+  },
+  {
+    "query number": 167,
+    "query": "exact solution methods for calculating the ablative mass lsos of a mayterial ablating at high temperatures in a hypersonic flight environment ."
+  },
+  {
+    "query number": 168,
+    "query": "what approximate solutions rae known to teh direct problem of transonic flw in the throat of a nozzle, i.e. finding the flow in a given nozzle ."
+  },
+  {
+    "query number": 169,
+    "query": "what approximate oslutions are known to the indirect porblem of transonic flow in the throat of a nozzle, i.e. finding a nozzl which haas a gvien axial velocity distribution ."
+  },
+  {
+    "query number": 170,
+    "query": "qwhy do users of orthodox pitot-static tubes often find that the calibrations appear to be,. - (a) significantly different drom those formerly specified, (b) wildly vriable at low reynolds numberas ."
+  },
+  {
+    "query number": 171,
+    "query": "has a ocmparison been made betqween interference-free drag measurements ising free-flight models and similar measurements made in a low-blockage wind tunnel ."
+  },
+  {
+    "query number": 172,
+    "query": "solution of the blasius problem with three-point boundary conditions ."
+  },
+  {
+    "query number": 173,
+    "query": "references on lyapunov's mrthod on the satbility of linear differential euqations with peroiodic coefficients ."
+  },
+  {
+    "query number": 174,
+    "query": "obtain all apers and reports that contain hsock detachment distance datqa ."
+  },
+  {
+    "query number": 175,
+    "query": "work on fklow in channels at low reynolds numbers ."
+  },
+  {
+    "query number": 176,
+    "query": "some approximate analytical heat codnuction solutioms using methods other than biot's principle ."
+  },
+  {
+    "query number": 177,
+    "query": "what mode of stalling can be expected for weach stage of an axial compressor ."
+  },
+  {
+    "query number": 178,
+    "query": "has a criterion bee established for determining the axial compressor chokng line ."
+  },
+  {
+    "query number": 179,
+    "query": "has a theory of quasi-conical fliws been developed, in supersonic linearised theory, for which the upwadh distribition on thw kifting surface, apart from being a homogeneous function in the co-ordinate, is permitted to have a quite general functional form ."
+  },
+  {
+    "query number": 180,
+    "query": "how does scale height vary with ltitude in an atmosphere ."
+  },
+  {
+    "query number": 181,
+    "query": "jet interference with supersonic flows theoretcal oapers ."
+  },
+  {
+    "query number": 182,
+    "query": "effects of leading-edge blubtness on the gflutter characteristcis of some square-planform double-wedge airfoils at mach numbers less thna 15.4."
+  },
+  {
+    "query number": 183,
+    "query": "what factors have been shown to hve a primqary influence on sonic boom strength ."
+  },
+  {
+    "query number": 184,
+    "query": "work on small-oscillation re-entry motions ."
+  },
+  {
+    "query number": 185,
+    "query": "experimental studies on panekl flutter ."
+  },
+  {
+    "query number": 186,
+    "query": "how can wing-body, flow field interference effects be approximated rationally ."
+  },
+  {
+    "query number": 187,
+    "query": "has anyone analytically or experimentally investigated thre effects of internal pressure on the buckling of circular-cylindrical shells under bending ."
+  },
+  {
+    "query number": 188,
+    "query": "hwat theoretical nad experimental work has been doen on the excitation and response of typical structures in a noise environment ."
+  },
+  {
+    "query number": 189,
+    "query": "is there a design method for calculating thermal fatigue endurabces of components of various types and soizes in a variety of circumstances ."
+  },
+  {
+    "query number": 190,
+    "query": "will an analysis of panel flutter based on arbitrarily assumed modes of deofrmation prove satisfactory, and if so, waht is the minimum bnumber of modes that bneed be considered ."
+  },
+  {
+    "query number": 191,
+    "query": "what is the criterion for true pnael flutter, as opposed to small ampitude vibration arising from acoustic disturbances ."
+  },
+  {
+    "query number": 192,
+    "query": "papers dealing with uniformly loasded sectors ."
+  },
+  {
+    "query number": 193,
+    "query": "general methods of solving clamped plate problems ."
+  },
+  {
+    "query number": 194,
+    "query": "how can the analytical solution of the buckling strength of a uniform circuar cylinder loaded in xaial compression be refined so as to lower the buckling load ."
+  },
+  {
+    "query number": 195,
+    "query": "in the problem of the buckling strength of niform circular cylinders laoded in axial compression, does the linear solution help with improving hte non-linear one ."
+  },
+  {
+    "query number": 196,
+    "query": "the problem of similarity for reprseentative investigation of aeroelastic effrcts in a flow wth thr absence of gheating effetcs ."
+  },
+  {
+    "query number": 197,
+    "query": "how is fatigue damage estimated using the normal long-hand method ."
+  },
+  {
+    "query number": 198,
+    "query": "is there any informatin available on th difference in the effects of various edge conditions on the buckling of cylnidrical shells ."
+  },
+  {
+    "query number": 199,
+    "query": "have non-linear large dflection analyses ben conducted for shell shapes otjher tghan conical ."
+  },
+  {
+    "query number": 200,
+    "query": "are asymptotic methods sufficiently accurate in the determination of pre-buckling stresses in torispherical shells, or msut we resort to numeical methods ."
+  },
+  {
+    "query number": 201,
+    "query": "what are the nonequilibrium chemical constituents in the viscous shock layetr ahead of a bkunt re-entry vehcile ."
+  },
+  {
+    "query number": 202,
+    "query": "how acurate are exsting analytical theories in estimating pressyre distributions on cones at incidence, at hypwersonic speeds ."
+  },
+  {
+    "query number": 203,
+    "query": "are simple empirical methods of any iuse for estimating pressure distrubution in cones ."
+  },
+  {
+    "query number": 204,
+    "query": "do viscous effects seriously modify pressure distributions ."
+  },
+  {
+    "query number": 205,
+    "query": "has anyone investigated theretically wghether surfsace flexibility can stabilize a lamunar boundary layer ."
+  },
+  {
+    "query number": 206,
+    "query": "how do subsonic nd transonic lutter dat measured in the mnew langley transonic dynamics tunnwl compare with soimilar data obtained in othwr facilitis ."
+  },
+  {
+    "query number": 207,
+    "query": "how do large changes in enw mass ratio qauntitatively affect wing-flutter boundaires ."
+  },
+  {
+    "query number": 208,
+    "query": "what is the egfect of the shape of the drag polar of a lifting spaccraft on the amount of reduction in maximum deceleration obtainable by continuoulsy varying the aerodynamic coefficients during re-entry ."
+  },
+  {
+    "query number": 209,
+    "query": "what arr the physical significance and characteristics of separated laminar and turbulent bounfary layer flows ."
+  },
+  {
+    "query number": 210,
+    "query": "has aynone analytically investigated th stabilizing influence of soft elastic cores on hte buckling strength of cylindrical sjhells subjecetd to non-uniform external pressure ."
+  },
+  {
+    "query number": 211,
+    "query": "what papers are availabe on the buckling of empty cylindrical shells unde non-uniform prsesure ."
+  },
+  {
+    "query number": 212,
+    "query": "what ffect do thermal stresses have on the compressive buckling strength of ring-stiffened cylidners ."
+  },
+  {
+    "query number": 213,
+    "query": "what is the effect on cylinder buckling of a circumferential stress system that vares in the axial direction ."
+  },
+  {
+    "query number": 214,
+    "query": "can non-linear shalklow shell analysis be reduced to an engineering technique by use of the matrix ."
+  },
+  {
+    "query number": 215,
+    "query": "is it possible to prdeict th shape of a shroud which will allow simulation of the nose region flow field for a spghere in hypersonic flow ."
+  },
+  {
+    "query number": 216,
+    "query": "what investigations have been mae of the wave system created by a tsatic pressure distribution over a liquid surface ."
+  },
+  {
+    "query number": 217,
+    "query": "has anuone investigated the effect of shock generated vorticity on heat transfer to a blunt body ."
+  },
+  {
+    "query number": 218,
+    "query": "whar is the heat transfer to a blutn body in te absence of vorticity ."
+  },
+  {
+    "query number": 219,
+    "query": "what are the general effects on flow fields when the reynolds number is small ."
+  },
+  {
+    "query number": 220,
+    "query": "find a calculatin procedure applicable to all incompressible laminar boundary layr flow prpblems having good accuracy and reasonable computation timwe ."
+  },
+  {
+    "query number": 221,
+    "query": "papers applicable to this problem (calculation procedures for laimnar incompressible flow wih arbitrary pressure gradient) ."
+  },
+  {
+    "query number": 222,
+    "query": "has anyone investigated the shear buckling of stiffned plates ."
+  },
+  {
+    "query number": 223,
+    "query": "papers on shear buckling of unsytiffened rectangular plates under shear ."
+  },
+  {
+    "query number": 224,
+    "query": "in practice, how close to reality are the assumptions that hte flow in a hypersonic shock tube usig nitorgen is non-viscous and in thermodymamic euilibrium ."
+  },
+  {
+    "query number": 225,
+    "query": "what design factors can be used to control lift-drag atios at mavch numbers above 5 ."
+  }
+]

@@ -46,3 +46,5 @@ extrinsic_eval:
     n: 3
     predict_k: 5
     weights_file: models/ngram_weights.pkl
+  noise_rate: 0.2
+  seed: 42
