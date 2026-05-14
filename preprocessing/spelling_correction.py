@@ -9,6 +9,8 @@ class SpellingCorrection:
         with open(docs_path, "r") as f:
             docs = json.load(f)
 
+        #Generating Vocab from tokenized docs
+
         self.vocab = set()
         self.word_freq = Counter()
 
@@ -18,7 +20,8 @@ class SpellingCorrection:
 
                     self.vocab.add(word)
                     self.word_freq[word] += 1
-
+        
+        # Dictionary with bigram as key and corresponding word as value
         self.bigram_index = {}
 
         for word in self.vocab:
@@ -42,7 +45,7 @@ class SpellingCorrection:
         return bigrams
 
  
-
+    #candidate generation with most bigram overlaps
     def get_candidates(self, word):
 
         word_bigrams = self.get_bigrams(word)
@@ -69,7 +72,7 @@ class SpellingCorrection:
         return [cand for cand, _ in sorted_candidates[:10]]
 
   
-
+    #FInding the right candidate using edit distance
     def correct_word(self, word):
 
         if word in self.vocab:
@@ -97,7 +100,8 @@ class SpellingCorrection:
                 best_freq = freq
 
         return best_word
-
+    
+    #corrected query
     def correct(self, query):
 
         corrected_query = []
