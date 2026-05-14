@@ -155,7 +155,7 @@ class SearchEngine:
 
     def evaluateDataset(self):
 
-        queries_json = json.load(open(os.path.join(args.dataset, "cran_queries_noisy.json"), 'r'))[:]
+        queries_json = json.load(open(os.path.join(args.dataset, "cran_queries.json"), 'r'))[:]
         query_ids = [item["query number"] for item in queries_json]
         queries = [item["query"] for item in queries_json]
 
