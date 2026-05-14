@@ -1,23 +1,6 @@
-"""
-LSTM Query Autocomplete
-=======================
-Usage
------
-# First run  → trains from scratch, saves model, then runs inference
-python lstm_autocomplete.py --top_k 5 --n_words 4
 
-# Subsequent runs → skips training, loads saved model, runs inference only
-python lstm_autocomplete.py --top_k 3 --n_words 3
+#LSTM Query Autocomplete
 
-# Force retrain even if a saved model exists
-python lstm_autocomplete.py --retrain --top_k 5 --n_words 4
-
-Inference input  : CFG["trimmed_path"]  (cran_queries_trimmed.json)
-                   Same format as cran_queries.json — each item has a "query" key.
-                   Partial / trimmed queries are treated as prefixes.
-
-Inference output : top_k next-word suggestions  +  3 beam-search full completions
-"""
 
 import argparse
 import json
@@ -34,10 +17,6 @@ from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader, Dataset
 
 
-# ════════════════════════════════════════════════════════════
-# 0.  CLI ARGUMENTS
-# ════════════════════════════════════════════════════════════
-
 parser = argparse.ArgumentParser(description="LSTM Query Autocomplete")
 parser.add_argument("--top_k",   type=int,   default=3,
                     help="Next-word candidates to show (default: 3)")
@@ -48,29 +27,21 @@ parser.add_argument("--retrain", action="store_true",
 args = parser.parse_args()
 
 
-# ════════════════════════════════════════════════════════════
-# 1.  CONFIG
-# ════════════════════════════════════════════════════════════
+#config
 
 CFG = {
-    # ── paths ─────────────────────────────────────────────
+ 
     "clean_path"   : "cranfield/cran_queries.json",
     "noisy_path"   : "cranfield/cran_queries_noisy.json",
-    "trimmed_path" : "cranfield/cran_queries_trimmed.json",   # inference input
-    "save_dir"     : "models/autocomplete_model",
-
-    # ── data ──────────────────────────────────────────────
-    "max_len"        : 6,     # context window (tokens)
-    "min_freq"       : 1,     # min word freq to include in vocab
-    "noisy_fraction" : 0.5,   # fraction of noisy queries to mix in
-
-    # ── model ─────────────────────────────────────────────
+    "trimmed_path" : "cranfield/cran_queries_trimmed.json",   
+    "save_dir"     : "models/autocomplete_model",   
+    "max_len"        : 6,     
+    "min_freq"       : 1,     
+    "noisy_fraction" : 0.5,      
     "embed_dim"  : 64,
     "hidden_dim" : 128,
     "num_layers" : 2,
-    "dropout"    : 0.3,
-
-    # ── training ──────────────────────────────────────────
+    "dropout"    : 0.3,   
     "batch_size" : 32,
     "lr"         : 0.001,
     "epochs"     : 50,
@@ -78,7 +49,7 @@ CFG = {
     "patience"   : 6,
 }
 
-# All saved artifacts live under save_dir
+
 _sd = CFG["save_dir"]
 PATHS = {
     "model"  : f"{_sd}/best_model.pt",
@@ -90,10 +61,6 @@ PATHS = {
 
 os.makedirs(_sd, exist_ok=True)
 
-
-# ════════════════════════════════════════════════════════════
-# 2.  HELPERS
-# ════════════════════════════════════════════════════════════
 
 def load_queries(path: str) -> list[str]:
     with open(path, "r") as f:
@@ -108,17 +75,13 @@ def tokenize(text: str) -> list[str]:
 
 
 def model_exists() -> bool:
-    """Return True only when ALL required artifacts are on disk."""
+    #Returns true if all model paths are in the folder, to run inference directly
     required = [PATHS["model"], PATHS["w2i"], PATHS["i2w"], PATHS["config"]]
     return all(os.path.exists(p) for p in required)
 
 
-# ════════════════════════════════════════════════════════════
-# 3.  DATASET
-# ════════════════════════════════════════════════════════════
-
 class QueryDataset(Dataset):
-    """Left-pads to max_len so the most recent token is always last."""
+    #Left padding to max len is used
 
     def __init__(self, X: list, Y: list, word2idx: dict, max_len: int):
         self.X        = X
@@ -145,16 +108,13 @@ class QueryDataset(Dataset):
         )
         return seq, target
 
-
+#Loader function
 def make_loader(X, Y, word2idx, max_len, batch_size, shuffle=True):
     ds = QueryDataset(X, Y, word2idx, max_len)
     return DataLoader(ds, batch_size=batch_size, shuffle=shuffle)
 
 
-# ════════════════════════════════════════════════════════════
-# 4.  MODEL
-# ════════════════════════════════════════════════════════════
-
+#LSTM model with 3 layers
 class LSTMAutocomplete(nn.Module):
 
     def __init__(self, vocab_size, embed_dim, hidden_dim, num_layers, dropout, **_):
@@ -170,22 +130,19 @@ class LSTMAutocomplete(nn.Module):
         self.fc      = nn.Linear(hidden_dim, vocab_size)
 
     def forward(self, x):
-        x      = self.embedding(x)            # (B, L, E)
-        out, _ = self.lstm(x)                 # (B, L, H)
-        out    = self.dropout(out[:, -1, :])  # last timestep only
-        return self.fc(out)                   # (B, V)
+        x      = self.embedding(x)            
+        out, _ = self.lstm(x)                 
+        out    = self.dropout(out[:, -1, :])  
+        return self.fc(out)                   
 
 
-# ════════════════════════════════════════════════════════════
-# 5.  TRAINING
-# ════════════════════════════════════════════════════════════
 
 def train():
     print("\n" + "═"*60)
     print("  TRAINING MODE")
     print("═"*60)
 
-    # ── 5a. load & mix data ──────────────────────────────────
+    #load data
     clean_queries = load_queries(CFG["clean_path"])
     noisy_queries = load_queries(CFG["noisy_path"])
     num_noisy     = int(len(noisy_queries) * CFG["noisy_fraction"])
@@ -194,11 +151,11 @@ def train():
     print(f"Data     : {len(clean_queries)} clean + {len(subset_noisy)} noisy "
           f"= {len(all_queries)} total queries")
 
-    # ── 5b. tokenise ─────────────────────────────────────────
+   #tokenize data
     tokenized       = [tokenize(q) for q in all_queries]
     clean_tokenized = [tokenize(q) for q in clean_queries]
 
-    # ── 5c. vocabulary  (clean only — typos must NOT be targets) ──
+    
     word_counts = Counter(w for q in clean_tokenized for w in q)
     kept_words  = sorted(w for w, c in word_counts.items() if c >= CFG["min_freq"])
     vocab       = ["<PAD>", "<UNK>"] + kept_words
@@ -207,7 +164,7 @@ def train():
     vocab_size  = len(vocab)
     print(f"Vocab    : {vocab_size} tokens")
 
-    # ── 5d. (X, Y) pairs ─────────────────────────────────────
+    #generating x,y pairs
     X, Y = [], []
     for query_tokens in tokenized:
         for i in range(1, len(query_tokens)):
@@ -225,7 +182,7 @@ def train():
     val_loader   = make_loader(X_val,   Y_val,   word2idx,
                                CFG["max_len"], CFG["batch_size"], shuffle=False)
 
-    # ── 5e. model, loss, optimiser ───────────────────────────
+    
     device    = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device   : {device}")
 
@@ -239,7 +196,7 @@ def train():
                     optimizer, mode="min", patience=2, factor=0.5
                 )
 
-    # ── 5f. epoch runner ─────────────────────────────────────
+    #Epoch
     def run_epoch(loader, training: bool):
         model.train() if training else model.eval()
         total_loss, total_correct, total = 0.0, 0, 0
@@ -260,7 +217,7 @@ def train():
                 total         += seqs.size(0)
         return total_loss / total, total_correct / total
 
-    # ── 5g. training loop with early stopping ────────────────
+   #Training loop
     best_val_loss  = float("inf")
     patience_count = 0
     early_stop_at  = None
@@ -289,7 +246,7 @@ def train():
                 print(f"  ✗ early stopping at epoch {epoch}")
                 break
 
-    # ── 5h. loss curve ───────────────────────────────────────
+    ##Plotting
     fig, ax = plt.subplots(figsize=(8, 5))
     ep_range = range(1, len(train_losses) + 1)
     ax.plot(ep_range, train_losses, label="Train Loss")
@@ -305,7 +262,6 @@ def train():
     plt.show()
     print(f"  Loss curve → {PATHS['plot']}")
 
-    # ── 5i. save vocab + model config ────────────────────────
     with open(PATHS["w2i"], "wb") as f:
         pickle.dump(word2idx, f)
     with open(PATHS["i2w"], "wb") as f:
@@ -323,9 +279,7 @@ def train():
     print(f"\nAll artifacts saved → {_sd}\n")
 
 
-# ════════════════════════════════════════════════════════════
-# 6.  LOAD SAVED MODEL
-# ════════════════════════════════════════════════════════════
+#Loading saved models
 
 def load_saved_model():
     """Reconstruct model and vocab entirely from disk."""
@@ -344,9 +298,7 @@ def load_saved_model():
     return model, word2idx, idx2word, cfg["max_len"]
 
 
-# ════════════════════════════════════════════════════════════
-# 7.  INFERENCE HELPERS
-# ════════════════════════════════════════════════════════════
+#inference
 
 def _encode_prefix(tokens: list[str], word2idx: dict, max_len: int) -> list[int]:
     ids = [word2idx.get(w, word2idx["<UNK>"]) for w in tokens]
@@ -430,9 +382,7 @@ def beam_complete(
     ]
 
 
-# ════════════════════════════════════════════════════════════
-# 8.  INFERENCE  (reads trimmed queries → prints top completions)
-# ════════════════════════════════════════════════════════════
+
 
 def run_inference(top_k: int, n_words: int):
     print("\n" + "═"*60)
@@ -476,9 +426,6 @@ def run_inference(top_k: int, n_words: int):
     print("═"*60)
 
 
-# ════════════════════════════════════════════════════════════
-# 9.  ENTRY POINT
-# ════════════════════════════════════════════════════════════
 
 if __name__ == "__main__":
     if args.retrain or not model_exists():
