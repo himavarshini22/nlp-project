@@ -1,9 +1,4 @@
 
-"""
-Run:
-    python3 extrinsic_eval/generate_noisy_queries.py -dataset cranfield/ -config config.yaml
-"""
-
 import json
 import random
 import argparse
@@ -12,7 +7,7 @@ import yaml
 
 
 def swap_adjacent_chars(word):
-	# Swap two adjacent characters — e.g. "heat" → "haet"
+	
 	if len(word) < 2:
 		return word
 	i     = random.randint(0, len(word) - 2)
@@ -22,7 +17,7 @@ def swap_adjacent_chars(word):
 
 
 def delete_char(word):
-	# Delete a random character — e.g. "flight" → "flght"
+	
 	if len(word) < 2:
 		return word
 	i = random.randint(0, len(word) - 1)
@@ -30,7 +25,7 @@ def delete_char(word):
 
 
 def insert_char(word):
-	# Insert a nearby keyboard character — e.g. "flow" → "fllow"
+	
 	keyboard_neighbors = {
 		'a': 'sq', 'b': 'vn', 'c': 'xv', 'd': 'sf', 'e': 'wr',
 		'f': 'dg', 'g': 'fh', 'h': 'gj', 'i': 'uo', 'j': 'hk',
@@ -49,7 +44,7 @@ def insert_char(word):
 
 
 def replace_char(word):
-	# Replace a character with a nearby keyboard character — e.g. "speed" → "spred"
+	
 	keyboard_neighbors = {
 		'a': 'sq', 'b': 'vn', 'c': 'xv', 'd': 'sf', 'e': 'wr',
 		'f': 'dg', 'g': 'fh', 'h': 'gj', 'i': 'uo', 'j': 'hk',
@@ -67,7 +62,7 @@ def replace_char(word):
 
 
 def introduce_noise(word):
-	# Randomly pick one type of spelling error
+	
 	error_type = random.choice(["swap", "delete", "insert", "replace"])
 	if error_type == "swap":
 		return swap_adjacent_chars(word)
@@ -85,12 +80,11 @@ def noisify_query(query, noise_rate):
 	noisy_words = []
 
 	for word in words:
-		# Skip short words and punctuation
+
 		if len(word) <= 2 or not word.isalpha():
 			noisy_words.append(word)
 			continue
 
-		# Introduce error with probability = noise_rate
 		if random.random() < noise_rate:
 			noisy_words.append(introduce_noise(word))
 		else:
@@ -106,35 +100,29 @@ if __name__ == "__main__":
 	parser.add_argument("-config",  default="config.yaml")
 	args = parser.parse_args()
 
-	# Load noise rate from config.yaml
+	
 	config     = yaml.safe_load(open(args.config, "r"))
 	noise_rate = config.get("extrinsic_eval", {}).get("noise_rate", 0.2)
 	seed       = config.get("extrinsic_eval", {}).get("seed", 42)
 
 	random.seed(seed)
 
-	# Load original queries
+	
 	queries     = json.load(open(os.path.join(args.dataset, "cran_queries.json")))
 	num_queries = len(queries)
 
-	# Generate noisy queries in same format as cran_queries.json
+	
 	noisy_queries = []
 
 	for i in range(num_queries):
 		noisy_queries.append({
 			"query number": queries[i]["query number"],
-			"query"       : noisify_query(queries[i]["query"], noise_rate)
+			"query" : noisify_query(queries[i]["query"], noise_rate)
 		})
 
-	# Save to cranfield/ folder — same location as original
+	
 	out_path = os.path.join(args.dataset, "cran_queries_noisy.json")
 	json.dump(noisy_queries, open(out_path, "w"), indent=2)
 
 	print(f"Generated {num_queries} noisy queries (noise_rate={noise_rate})")
 	print(f"Saved to: {out_path}\n")
-	print("--- Sample ---\n")
-
-	for i in range(3):
-		print(f"Original : {queries[i]['query']}")
-		print(f"Noisy    : {noisy_queries[i]['query']}")
-		print()

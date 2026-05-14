@@ -118,8 +118,6 @@ raw_vocab = set(
     for w in d["body"].lower().split()
 )
 
-print("\n--- queries with precision@10 = 0 ---\n")
-
 shown = 0
 
 for i in range(num_queries):
@@ -140,15 +138,15 @@ for i in range(num_queries):
 
         print(f"q{qid}: {queries_json}")
 
-        print(f"  top-5 retrieved : {ranked}")
+        print(f"top-5 retrieved: {ranked}")
 
-        print(f"  relevant docs   : {relevant}")
+        print(f"relevant docs: {relevant}")
 
         print()
 
         shown += 1
 
-print("\n--- queries with oov terms ---\n")
+print("\n queries with oov terms\n")
 
 shown = 0
 
@@ -178,10 +176,10 @@ for i in range(num_queries):
             f"{queries_json[i]['query']}"
         )
 
-        print(f"  oov terms           : {oov}")
+        print(f" oov terms: {oov}")
 
         print(
-            f"  after preprocessing : "
+            f"after preprocessing : "
             f"{processed_queries[i]}"
         )
 
@@ -189,7 +187,7 @@ for i in range(num_queries):
 
         shown += 1
 
-print("\n--- relevant docs ranked below position 100 ---\n")
+print("\nrelevant docs ranked below position 100\n")
 
 shown = 0
 
