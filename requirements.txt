@@ -7,3 +7,5 @@ spacy
 pyyaml
 torch
 sentence_transformers
+gensim
+peft

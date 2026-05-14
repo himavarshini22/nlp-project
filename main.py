@@ -12,6 +12,7 @@ import json
 import matplotlib.pyplot as plt
 import os
 import yaml
+import time
 
 class SearchEngine:
 
@@ -154,7 +155,9 @@ class SearchEngine:
         processedQueries = self.preprocessQueries(queries, processedDocs=processedDocs)
 
         self.informationRetriever.build_index(processedDocs, doc_ids)
+        start_time = time.time()
         doc_IDs_ordered = self.informationRetriever.rank(processedQueries)
+        avg_retrieval_time = (time.time() - start_time) / len(processedQueries)
 
         qrels = json.load(open(os.path.join(args.dataset, "cran_qrels.json"), 'r'))[:]
 
@@ -196,6 +199,7 @@ class SearchEngine:
         global_MRR = self.evaluator.meanReciprocalRank(doc_IDs_ordered, query_ids, qrels)
         print(f"global map: {global_MAP}")
         print(f"global mrr: {global_MRR}")
+        print(f"Avg retrieval time: {avg_retrieval_time}")
 
         active_model = self.config.get("retrieval", {}).get("active_model", "vsm")
 
@@ -216,7 +220,8 @@ class SearchEngine:
         output_data = {
             "global": {
                 "MAP": global_MAP,
-                "MRR": global_MRR
+                "MRR": global_MRR,
+                "Average_Retrieval_Time": avg_retrieval_time
             },
             "local": local_metrics
         }

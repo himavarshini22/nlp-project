@@ -1,28 +1,26 @@
 preprocessing:
-  inflection_reduction: false
+  inflection_reduction: true
   query_expansion:
     enabled: false
     method: bipartite
   segmentation: true
   spelling_correction: true
-  stopword_removal: false
+  stopword_removal: true
   tokenization: true
-
 retrieval:
-  active_model: lsa
+  active_model: sentence_transformer
   autoencoder:
     epochs: 100
     hidden_dim: 64
     lr: 0.001
     nonzero_weight: 50.0
     weights_file: models/autoencoder_weights.pt
+  bipartite_graph:
+    alpha: 0.8
+    max_iter: 100
+    weights_file: models/bipartite_graph_weights.pt
   esa:
     weights_file: models/esa_weights.pkl
-  bipartite_graph:
-    epochs: 100
-    hidden_dim: 64
-    lr: 0.001
-    weights_file: models/bipartite_graph_weights.pt
   k: 30
   kmeans:
     n_clusters: 10
@@ -30,12 +28,12 @@ retrieval:
   lsa:
     components: 100
     weights_file: models/lsa_weights.pkl
+  sentence_transformer:
+    model_name: all-MiniLM-L6-v2
+  vsm: {}
   word2vec:
     dataset: brown
+    epochs: 100
+    min_count: 2
     vector_size: 300
     window: 10
-    min_count: 2
-    epochs: 100
-  vsm: {}
-  sentence_transformer:
-    model_name: "BAAI/bge-small-en-v1.5"
