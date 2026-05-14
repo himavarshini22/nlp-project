@@ -1,6 +1,6 @@
 import json
 from collections import Counter
-from nltk.metrics.distance import edit_distance
+from util import edit_distance
 
 class SpellingCorrection:
 
