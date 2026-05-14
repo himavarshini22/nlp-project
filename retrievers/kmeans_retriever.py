@@ -12,7 +12,7 @@ class KMeansRetriever(BaseRetriever):
 
     def __init__(self, config):
 
-        self.n_clusters = config.get("n_clusters", 15)
+        self.n_clusters = config.get("n_clusters", 18)
 
         self.weights_file = config.get(
             "weights_file",
@@ -32,6 +32,7 @@ class KMeansRetriever(BaseRetriever):
 
     def train(self, docs, docIDs):
 
+        # Building an inverted index
         index = {}
 
         for i in range(len(docIDs)):
@@ -64,14 +65,16 @@ class KMeansRetriever(BaseRetriever):
         terms = list(index.keys())
         num_terms = len(terms)
 
+        # Mapping each term to a  row index
         self.term_to_idx = {
             term: i for i, term in enumerate(terms)
         }
 
         self.idf = {}
-
+        # Initialize term-document matrix
         self.D = np.zeros((num_terms, num_docs))
 
+        # Calculating TF-IDF
         for term, posting in index.items():
 
             i = self.term_to_idx[term]
@@ -85,7 +88,8 @@ class KMeansRetriever(BaseRetriever):
                 tf = posting.get(d_id, 0)
 
                 self.D[i][j] = tf * self.idf[term]
-
+        
+        # Clustering document using KMeans 
         self.kmeans = KMeans(
             n_clusters=self.n_clusters,
             random_state=42,
@@ -95,6 +99,8 @@ class KMeansRetriever(BaseRetriever):
         self.doc_clusters = self.kmeans.fit_predict(
             self.D.T
         )
+        
+        # Saving index, matrix and model
         os.makedirs(
                 os.path.dirname(self.weights_file),
                 exist_ok=True
@@ -152,6 +158,7 @@ class KMeansRetriever(BaseRetriever):
 
             Q_vector = np.zeros(num_terms)
 
+            # Building TF-IDF vector for the query using the same vocabulary and idf
             for term, tf in q_count.items():
 
                 if term in self.term_to_idx:
@@ -160,6 +167,7 @@ class KMeansRetriever(BaseRetriever):
 
                     Q_vector[i] = tf * self.idf[term]
 
+            # Predicting to which document cluster the query belongs to
             cluster_id = self.kmeans.predict(
                 [Q_vector]
             )[0]
@@ -172,6 +180,7 @@ class KMeansRetriever(BaseRetriever):
 
             q_norm = np.linalg.norm(Q_vector)
 
+            # cosine similarity between the query and each document in the predicted cluster
             for j in cluster_doc_indices:
 
                 d_vec = self.D[:, j]
@@ -205,6 +214,7 @@ class KMeansRetriever(BaseRetriever):
             end_time = time.time()
             self.times.append(end_time-start_time)
 
+        # Saving retrieval times for analysis
         times_df = pd.DataFrame({
         "Query_ID": list(range(1, len(self.times)+1)),
         "Retrieval_Time_Seconds": self.times
