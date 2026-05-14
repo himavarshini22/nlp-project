@@ -8,12 +8,12 @@ from retrievers.base_retriever import BaseRetriever
 class ESARetriever(BaseRetriever):
 
 	def __init__(self, config):
-		self.weights_file   = config.get("weights_file", "models/esa_weights.pkl")
-		self.docIDs         = None
+		self.weights_file = config.get("weights_file", "models/esa_weights.pkl")
+		self.docIDs = None
 		self.processed_docs = None
 		self.concept_matrix = None
-		self.terms          = None
-		self.term_to_idx    = None
+		self.terms = None
+		self.term_to_idx = None
 
 	def train(self, docs, docIDs):
 		
@@ -24,10 +24,11 @@ class ESARetriever(BaseRetriever):
 
 		index = {}
 
+		#inverted index 
 		for i in range(num_docs):
 
 			curr_docID = docIDs[i]
-			tokens     = []
+			tokens = []
 
 			for sentence in docs[i]:
 				tokens.extend(sentence)
@@ -41,7 +42,7 @@ class ESARetriever(BaseRetriever):
 					else:
 						index[t][curr_docID] += 1
 
-		self.terms       = list(index.keys())
+		self.terms = list(index.keys())
 		self.term_to_idx = {term: i for i, term in enumerate(self.terms)}
 
 		num_terms = len(self.terms)
@@ -49,19 +50,21 @@ class ESARetriever(BaseRetriever):
 		print(f"vocabulary size : {num_terms} terms")
 		print(f"number of concepts (docs) : {num_docs}")
 
+		#TF-IDF matrix
 		self.concept_matrix = np.zeros((num_terms, num_docs))
 
 		for term, posting in index.items():
 
-			i   = self.term_to_idx[term]
-			df  = len(posting)
+			i = self.term_to_idx[term]
+			df = len(posting)
 			idf = np.log(num_docs / df)
 
 			for j in range(num_docs):
 				d_id = docIDs[j]
-				tf   = posting.get(d_id, 0)
+				tf = posting.get(d_id, 0)
 				self.concept_matrix[i][j] = tf * idf
 
+		#Normalize column
 		for j in range(num_docs):
 			col_norm = np.linalg.norm(self.concept_matrix[:, j])
 			if col_norm > 0:
@@ -76,9 +79,9 @@ class ESARetriever(BaseRetriever):
 
 		weights = {
 			"concept_matrix" : self.concept_matrix,
-			"terms"          : self.terms,
-			"term_to_idx"    : self.term_to_idx,
-			"docIDs"         : docIDs,
+			"terms" : self.terms,
+			"term_to_idx" : self.term_to_idx,
+			"docIDs" : docIDs,
 		}
 		os.makedirs(os.path.dirname(self.weights_file), exist_ok=True)
 		pickle.dump(weights, open(self.weights_file, "wb"))
@@ -88,15 +91,15 @@ class ESARetriever(BaseRetriever):
 		
 
 		self.processed_docs = docs
-		self.docIDs         = docIDs
+		self.docIDs = docIDs
 
 		if os.path.exists(self.weights_file):
 			print(f"\nloading weights from: {self.weights_file}")
-			weights          = pickle.load(open(self.weights_file, "rb"))
+			weights = pickle.load(open(self.weights_file, "rb"))
 			self.concept_matrix = weights["concept_matrix"]
-			self.terms          = weights["terms"]
-			self.term_to_idx    = weights["term_to_idx"]
-			self.docIDs         = weights["docIDs"]
+			self.terms = weights["terms"]
+			self.term_to_idx = weights["term_to_idx"]
+			self.docIDs = weights["docIDs"]
 			print(f"weights loaded successfully.")
 		else:
 			self.train(docs, docIDs)
@@ -104,14 +107,15 @@ class ESARetriever(BaseRetriever):
 	def rank(self, queries):
 		
 
-		num_docs    = len(self.docIDs)
+		num_docs = len(self.docIDs)
 		num_queries = len(queries)
-		num_terms   = len(self.terms)
+		num_terms = len(self.terms)
 		num_concepts = self.concept_matrix.shape[1]
 
+		#doc concept vector
 		doc_concept_matrix = np.dot(self.concept_matrix.T, self.concept_matrix)
 
-		rank_start      = time.time()
+		rank_start = time.time()
 		doc_IDs_ordered = []
 
 		for query in queries:
@@ -124,6 +128,7 @@ class ESARetriever(BaseRetriever):
 
 			q_term_vector = np.zeros(num_terms)
 
+			#TF-IDF vector for the query 
 			for term, tf in q_count.items():
 				if term in self.term_to_idx:
 					i  = self.term_to_idx[term]
@@ -132,16 +137,17 @@ class ESARetriever(BaseRetriever):
 						idf = np.log(num_concepts / df)
 						q_term_vector[i] = tf * idf
 
+			#Projects query from term space into concept space
 			q_concept = np.dot(self.concept_matrix.T, q_term_vector)
-			q_norm    = np.linalg.norm(q_concept)
+			q_norm = np.linalg.norm(q_concept)
 
 			scores = []
-
+			#cosine-similarity 
 			for j in range(num_docs):
 
 				d_concept = doc_concept_matrix[j]
-				d_norm    = np.linalg.norm(d_concept)
-				denom     = q_norm * d_norm
+				d_norm = np.linalg.norm(d_concept)
+				denom = q_norm * d_norm
 
 				if denom == 0:
 					cos_sim = 0
