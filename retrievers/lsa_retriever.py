@@ -15,10 +15,10 @@ class LSARetriever(BaseRetriever):
         self.weights_file = config.get("weights_file", "models/lsa_weights.pkl")
 
         self.vectorizer = None   
-        self.svd        = None   
+        self.svd = None   
         self.normalizer = None   
         self.doc_vectors = None  
-        self.docIDs     = None   
+        self.docIDs = None   
 
     def train(self, docs, docIDs):
         
@@ -68,20 +68,20 @@ class LSARetriever(BaseRetriever):
         self.doc_vectors = self.normalizer.fit_transform(lsa_matrix)
 
         self.vectorizer = {
-            "index":        index,
-            "term_to_idx":  term_to_idx,
-            "num_terms":    num_terms,
-            "num_docs":     num_docs,
+            "index": index,
+            "term_to_idx": term_to_idx,
+            "num_terms": num_terms,
+            "num_docs": num_docs,
         }
 
         os.makedirs(os.path.dirname(self.weights_file), exist_ok=True)
         with open(self.weights_file, "wb") as f:
             pickle.dump({
-                "vectorizer":  self.vectorizer,
-                "svd":         self.svd,
-                "normalizer":  self.normalizer,
+                "vectorizer": self.vectorizer,
+                "svd": self.svd,
+                "normalizer": self.normalizer,
                 "doc_vectors": self.doc_vectors,
-                "docIDs":      self.docIDs,
+                "docIDs": self.docIDs,
             }, f)
 
         print(f"trained | terms: {num_terms} | docs: {num_docs} | topics k={k}")
@@ -96,10 +96,10 @@ class LSARetriever(BaseRetriever):
                 saved = pickle.load(f)
 
             self.vectorizer  = saved["vectorizer"]
-            self.svd         = saved["svd"]
-            self.normalizer  = saved["normalizer"]
+            self.svd  = saved["svd"]
+            self.normalizer = saved["normalizer"]
             self.doc_vectors = saved["doc_vectors"]
-            self.docIDs      = saved["docIDs"]
+            self.docIDs = saved["docIDs"]
 
             print(f"weights loaded successfully")
         else:
@@ -109,11 +109,11 @@ class LSARetriever(BaseRetriever):
     def rank(self, queries):
         
 
-        index       = self.vectorizer["index"]
+        index = self.vectorizer["index"]
         term_to_idx = self.vectorizer["term_to_idx"]
-        num_terms   = self.vectorizer["num_terms"]
-        num_docs    = self.vectorizer["num_docs"]
-        docIDs      = self.docIDs
+        num_terms = self.vectorizer["num_terms"]
+        num_docs = self.vectorizer["num_docs"]
+        docIDs = self.docIDs
 
         doc_IDs_ordered = []
 
@@ -129,8 +129,8 @@ class LSARetriever(BaseRetriever):
 
             for term, tf in q_count.items():
                 if term in term_to_idx:              
-                    i   = term_to_idx[term]
-                    df  = len(index[term])
+                    i = term_to_idx[term]
+                    df = len(index[term])
                     idf = np.log(num_docs / df)
                     Q_vector[i] = tf * idf
 
